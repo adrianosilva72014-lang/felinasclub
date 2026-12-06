@@ -110,8 +110,8 @@ textarea.inp{min-height:44px;resize:vertical;font-size:13px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ======= CONFIGURE AQUI (mesmos valores do index.html) ======= */
-const SUPABASE_URL = "";   // ← ex.: https://xxxx.supabase.co
-const SUPABASE_KEY = "";   // ← chave "anon public" / publishable
+const SUPABASE_URL = "https://byjcknmrprwiyswgklda.supabase.co";   // ← ex.: https://xxxx.supabase.co
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5amNrbm1ycHJ3aXlzd2drbGRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjcyNzMsImV4cCI6MjExMTY0MzI3M30.7Il2vO0NZMZNwkI1O7yu7d9vY38RXWSSbZPhLzehDY4";   // ← chave "anon public" / publishable
 /* ============================================================= */
 
 const STATUS = {novo:'🆕 Novo', contatado:'💬 Contatado', agendado:'📅 Agendado', atendido:'✅ Atendido', perdido:'✖ Não fechou', resolvido:'✔ Resolvido'};
@@ -130,21 +130,21 @@ const demoSalvar = a => { try { localStorage.setItem('felinas_leads_demo', JSON.
 
 async function carregar(){
   if (DEMO){ LEADS = demoLer(); return desenhar(); }
-  const { data, error } = await sb.from('leads').select('*').order('created_at', {ascending:false}).limit(LIMITE);
-  if (error){ $('#list').innerHTML = `<div class="empty">Erro ao carregar: ${esc(error.message)}<br><small>Confira se seu e-mail está na tabela <b>admins</b>.</small></div>`; return; }
+  const { data, error } = await sb.from('felinas_leads').select('*').order('created_at', {ascending:false}).limit(LIMITE);
+  if (error){ $('#list').innerHTML = `<div class="empty">Erro ao carregar: ${esc(error.message)}<br><small>Confira se seu e-mail está na tabela <b>felinas_admins</b>.</small></div>`; return; }
   LEADS = data; $('#bMais').hidden = data.length < LIMITE; desenhar();
 }
 async function atualizar(id, campos){
   const l = LEADS.find(x => x.id == id); Object.assign(l, campos);
   if (DEMO){ demoSalvar(LEADS); return desenhar(); }
-  const { error } = await sb.from('leads').update(campos).eq('id', id);
+  const { error } = await sb.from('felinas_leads').update(campos).eq('id', id);
   if (error) alert('Não salvou: ' + error.message); desenhar();
 }
 async function excluir(id){
   if (!confirm('Excluir este contato definitivamente? (use quando o cliente pedir, LGPD)')) return;
   LEADS = LEADS.filter(x => x.id != id);
   if (DEMO){ demoSalvar(LEADS); return desenhar(); }
-  const { error } = await sb.from('leads').delete().eq('id', id);
+  const { error } = await sb.from('felinas_leads').delete().eq('id', id);
   if (error) alert('Não excluiu: ' + error.message); desenhar();
 }
 
@@ -211,7 +211,7 @@ async function iniciar(){
   const { data:{ session } } = await sb.auth.getSession();
   $('#vLogin').hidden = !!session; $('#vApp').hidden = !session;
   if (session){ carregar();
-    sb.channel('leads').on('postgres_changes', {event:'INSERT', schema:'public', table:'leads'}, p => { LEADS.unshift(p.new); desenhar(); }).subscribe(); }
+    sb.channel('felinas_leads').on('postgres_changes', {event:'INSERT', schema:'public', table:'felinas_leads'}, p => { LEADS.unshift(p.new); desenhar(); }).subscribe(); }
 }
 $('#fLogin').addEventListener('submit', async e => {
   e.preventDefault(); $('#lErr').textContent = '';

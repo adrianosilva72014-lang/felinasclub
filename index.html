@@ -386,8 +386,8 @@ const CONFIG = {
   whatsappCentral: "5531900000000",   // ← TROQUE pelo WhatsApp do Felinas Club (55 + DDD + número)
   instagram: "felinasclub",           // ← sem @
   // Controle de contatos (Supabase). Vazio = modo demonstração (salva só neste navegador).
-  SUPABASE_URL: "",                   // ← ex.: https://xxxx.supabase.co
-  SUPABASE_KEY: "",                   // ← chave "anon public" / publishable
+  SUPABASE_URL: "https://byjcknmrprwiyswgklda.supabase.co",                   // ← ex.: https://xxxx.supabase.co
+  SUPABASE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ5amNrbm1ycHJ3aXlzd2drbGRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjcyNzMsImV4cCI6MjExMTY0MzI3M30.7Il2vO0NZMZNwkI1O7yu7d9vY38RXWSSbZPhLzehDY4",                   // ← chave "anon public" / publishable
   regioes: ["Centro","Zona Norte","Zona Sul","Zona Leste","Zona Oeste"], // ← bairros/cidades que você atende
 };
 
@@ -525,7 +525,7 @@ function origem(){
 function registrar(lead){
   const row = Object.assign({origem: origem(), pagina: location.pathname}, lead);
   if (CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY){
-    fetch(CONFIG.SUPABASE_URL.replace(/\/$/,'') + '/rest/v1/leads', {method:'POST', keepalive:true,
+    fetch(CONFIG.SUPABASE_URL.replace(/\/$/,'') + '/rest/v1/felinas_leads', {method:'POST', keepalive:true,
       headers:{'apikey':CONFIG.SUPABASE_KEY,'Authorization':'Bearer '+CONFIG.SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
       body: JSON.stringify(row)}).catch(()=>{});
   } else {
