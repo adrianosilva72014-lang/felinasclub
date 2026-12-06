@@ -172,6 +172,33 @@ textarea.inp{min-height:96px;resize:vertical}
 .form .btn-chrome{width:100%}
 .form-note{font-size:13.5px;color:var(--steel);text-align:center}
 
+/* ---------- upload de fotos ---------- */
+.hint{font-size:13.5px;color:var(--steel);margin:-2px 0 10px}
+.up-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.up-item,.up-add{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
+.up-item img{width:100%;height:100%;object-fit:cover}
+.up-item button{position:absolute;top:5px;right:5px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.72);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+.up-item:first-child::after{content:"Capa";position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;background:rgba(0,0,0,.7);padding:1px 7px;border-radius:6px}
+.up-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--steel);cursor:pointer;border-style:dashed;border-color:var(--line-2);text-align:center;padding:4px}
+.up-add span{font-size:26px;line-height:1;color:var(--chrome)}
+.up-add[hidden]{display:none}
+.form[hidden]{display:none}
+.done{display:grid;gap:14px}
+.done h3{font-family:var(--serif);font-weight:400;font-size:30px}
+.done p{color:#bdb7c4}
+.btn-chrome[disabled]{opacity:.65;cursor:wait}
+
+/* ---------- fotos nos perfis ---------- */
+.pro.tem-foto{padding-top:0;overflow:hidden}
+.pro-fotos{margin:0 -20px;aspect-ratio:4/5;max-height:460px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#0a080c}
+.pro-fotos::-webkit-scrollbar{display:none}
+.pro-fotos img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.pro-dots{display:flex;justify-content:center;gap:5px;margin-top:-34px;height:20px;position:relative;pointer-events:none}
+.pro-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}
+.pro-dots i.on{background:#fff}
+.pro.tem-foto .flag{z-index:2;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-style:solid}
+.pro.tem-foto .flag.top{background:var(--chrome-h)}
+
 /* ---------- REGRAS ---------- */
 .rules{max-width:760px}
 details{border-bottom:1px solid var(--line)}
@@ -337,24 +364,45 @@ footer{border-top:1px solid var(--line);padding:44px 0 120px}
   <div class="wrap split">
     <div>
       <h2 class="chrome">Cadastre seu perfil</h2>
-      <p class="lede">Preencha e envie pelo WhatsApp. A equipe confere seu documento e publica o perfil. Anúncios com conteúdo sensual são recusados.</p>
+      <p class="lede">Preencha, coloque suas fotos e envie. A equipe confere tudo e publica o perfil, normalmente no mesmo dia. Fotos ou textos sensuais são recusados.</p>
     </div>
+    <div>
     <form class="form" id="formAd" novalidate>
       <div><label class="fl" for="aNome">Nome profissional</label><input class="inp" id="aNome" maxlength="40" placeholder="Como você quer aparecer"></div>
+      <div><label class="fl" for="aWa">WhatsApp para agendamentos</label><input class="inp" id="aWa" inputmode="tel" maxlength="16" placeholder="(31) 99999-9999"></div>
+
+      <div>
+        <span class="fl">Fotos do perfil</span>
+        <p class="hint">De 1 a 4 fotos: seu rosto, você trabalhando ou o espaço de atendimento. Use roupa de trabalho. Fotos de lingerie, biquíni ou poses sensuais são recusadas. A primeira foto vira a capa.</p>
+        <div class="up-grid" id="upGrid">
+          <label class="up-add" id="upAdd"><input type="file" id="aFotos" accept="image/jpeg,image/png,image/webp" multiple hidden><span>+</span>Adicionar foto</label>
+        </div>
+      </div>
+
       <div><span class="fl">Técnicas que você faz</span><div class="chips-wrap" id="aTec"></div></div>
       <div class="row-sel">
-        <div><label class="fl" for="aCid">Cidade ou bairro</label><input class="inp" id="aCid" maxlength="40"></div>
+        <div><label class="fl" for="aCid">Bairro ou região</label><input class="inp" id="aCid" maxlength="40" list="regioesList"><datalist id="regioesList"></datalist></div>
         <div><label class="fl" for="aLocal">Onde atende</label>
-          <select class="sel" id="aLocal"><option>No estúdio</option><option>A domicílio</option><option>Estúdio e domicílio</option></select></div>
+          <select class="sel" id="aLocal"><option value="estudio">No estúdio</option><option value="domicilio">A domicílio</option><option value="ambos">Estúdio e domicílio</option></select></div>
+      </div>
+      <div class="row-sel">
+        <div><label class="fl" for="aP30">Preço 30 min (R$)</label><input class="inp" id="aP30" inputmode="numeric" maxlength="4" placeholder="80"></div>
+        <div><label class="fl" for="aP60">Preço 60 min (R$)</label><input class="inp" id="aP60" inputmode="numeric" maxlength="4" placeholder="140"></div>
       </div>
       <div><label class="fl" for="aPlano">Plano</label><select class="sel" id="aPlano"></select></div>
       <div><label class="fl" for="aDesc">Sobre você</label><textarea class="inp" id="aDesc" maxlength="240" placeholder="Formação, experiência e como é o atendimento"></textarea></div>
-      <label class="check"><input type="checkbox" id="c18"> Tenho 18 anos ou mais e vou enviar um documento com foto.</label>
+      <label class="check"><input type="checkbox" id="c18"> Tenho 18 anos ou mais e vou enviar um documento com foto pelo WhatsApp.</label>
       <label class="check"><input type="checkbox" id="cCert"> Tenho certificado de curso de massoterapia e vou enviar uma foto.</label>
-      <label class="check"><input type="checkbox" id="cRegra"> Meu anúncio é só de massagem profissional, sem qualquer serviço sexual.</label>
+      <label class="check"><input type="checkbox" id="cRegra"> As fotos são minhas e meu anúncio é só de massagem profissional, sem qualquer serviço sexual.</label>
       <div class="err" id="aErr" role="alert"></div>
-      <button type="submit" class="btn-chrome"><span class="wa-glyph" aria-hidden="true"></span>Enviar cadastro pelo WhatsApp</button>
+      <button type="submit" class="btn-chrome" id="aEnviar">Enviar cadastro</button>
     </form>
+    <div class="form done" id="aOk" hidden>
+      <h3>Cadastro recebido</h3>
+      <p>Seu perfil está em análise. Para publicar, falta enviar seu documento com foto<span id="aOkCert"> e o certificado</span> pelo WhatsApp da equipe.</p>
+      <a class="btn-chrome" id="aOkWa" href="#" target="_blank" rel="noopener"><span class="wa-glyph" aria-hidden="true"></span>Enviar documento pelo WhatsApp</a>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -472,6 +520,27 @@ const PLANOS = [
 /* Palavras bloqueadas no cadastro */
 const BLOQUEADAS = ["final feliz","tantr","tântr","nuru","sensual","erot","erót","lingam","yoni","body to body","b2b","completa","acompanhante","programa","sexo","prazer","nud","pelad","lingerie","fetiche","oral","hot","safad","massagem 18"];
 
+let LISTA = ANUNCIOS;   // exemplos até existir perfil aprovado no banco
+const SB = CONFIG.SUPABASE_URL ? CONFIG.SUPABASE_URL.replace(/\/$/,'') : '';
+const SB_H = {'apikey':CONFIG.SUPABASE_KEY,'Authorization':'Bearer '+CONFIG.SUPABASE_KEY};
+async function carregarPerfis(){
+  if (!SB) return;
+  try {
+    const r = await fetch(`${SB}/rest/v1/felinas_perfis?status=eq.aprovado&select=nome,whatsapp,tecnicas,regiao,local,p30,p60,descricao,cert,destaque,fotos&order=destaque.desc,created_at.desc`, {headers:SB_H});
+    if (!r.ok) return;
+    const perfis = await r.json(); if (!perfis.length) return;
+    const caminhos = perfis.flatMap(p => p.fotos || []);
+    const urls = {};
+    if (caminhos.length){
+      const rs = await fetch(`${SB}/storage/v1/object/sign/felinas-fotos`, {method:'POST', headers:Object.assign({'Content-Type':'application/json'}, SB_H), body:JSON.stringify({expiresIn:60*60*24, paths:caminhos})});
+      if (rs.ok) (await rs.json()).forEach(x => { if (x.signedURL) urls[x.path] = SB + '/storage/v1' + x.signedURL; });
+    }
+    LISTA = perfis.map(p => ({nome:p.nome, regiao:p.regiao, local:p.local, tecnicas:p.tecnicas, p30:p.p30 || '-', p60:p.p60 || '-', cert:p.cert, destaque:p.destaque,
+      whatsapp:p.whatsapp, desc:p.descricao || '', fotos:(p.fotos || []).map(f => urls[f]).filter(Boolean), exemplo:false}));
+    render();
+  } catch(e){}
+}
+
 /* ====================================================================== */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const waLink = (num, msg) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
@@ -511,7 +580,7 @@ $('#fCid').onchange = render; $('#fLocal').onchange = render;
 
 function render(){
   const cid = $('#fCid').value, loc = $('#fLocal').value;
-  const list = ANUNCIOS
+  const list = LISTA
     .filter(a => (!fTec || a.tecnicas.includes(fTec)) && (!cid || a.regiao === cid) && (!loc || a.local.includes(loc)))
     .sort((a,b) => b.destaque - a.destaque);
   $('#count').textContent = list.length === 1 ? '1 perfil encontrado' : `${list.length} perfis encontrados`;
@@ -525,9 +594,11 @@ function render(){
     const msg = `Olá, ${a.nome}! Vi seu perfil no Felinas Club e quero agendar uma massagem${fTec ? ' ' + fTec.toLowerCase() : ''}. Quais horários você tem?`;
     const locTxt = a.local.map(l => l === 'estudio' ? 'no estúdio' : 'a domicílio').join(' e ');
     const den = waLink(CONFIG.whatsappCentral, `Quero denunciar o perfil de ${a.nome} (${a.regiao}) no Felinas Club. Motivo: `);
-    return `<article class="pro ${a.destaque ? 'destaque' : ''}">
+    const fotos = a.fotos || [];
+    const galeria = fotos.length ? `<div class="pro-fotos">${fotos.map((u,i) => `<img src="${esc(u)}" alt="${esc(a.nome)}, foto ${i+1}" loading="lazy">`).join('')}</div>${fotos.length > 1 ? `<div class="pro-dots">${fotos.map((_,i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}` : '';
+    return `<article class="pro ${a.destaque ? 'destaque' : ''} ${fotos.length ? 'tem-foto' : ''}">${galeria}
       ${a.exemplo ? '<span class="flag">Exemplo</span>' : (a.destaque ? '<span class="flag top">Destaque</span>' : '')}
-      <div class="pro-head"><span class="mono" aria-hidden="true">${esc(a.nome[0])}</span>
+      <div class="pro-head">${fotos.length ? '' : `<span class="mono" aria-hidden="true">${esc(a.nome[0])}</span>`}
         <div><h3>${esc(a.nome)}</h3><p class="pro-meta">${esc(a.regiao)}, atende ${locTxt}</p></div></div>
       <p class="pro-tec">${a.tecnicas.map(esc).join(', ')}</p>
       <p class="pro-desc">${esc(a.desc)}</p>
@@ -575,27 +646,93 @@ $('#plans').innerHTML = PLANOS.map(p => `<div class="plan ${p.hot ? 'hot' : ''}"
 $('#aPlano').innerHTML = PLANOS.map(p => `<option>${p.nome} (${p.valor}${p.per})</option>`).join('');
 $('#plans').addEventListener('click', e => { const a = e.target.closest('[data-plano]'); if (a) $('#aPlano').selectedIndex = PLANOS.findIndex(p => p.nome === a.dataset.plano); });
 
-/* cadastro de profissional */
+/* cadastro de profissional (com fotos) */
 $('#aTec').innerHTML = NOMES_TEC.map(t => `<button type="button" class="chip" data-t="${t}" aria-pressed="false">${t}</button>`).join('');
 $('#aTec').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b){ b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); } });
-$('#formAd').addEventListener('submit', e => {
+$('#regioesList').innerHTML = CONFIG.regioes.map(r => `<option value="${r}">`).join('');
+$('#aWa').addEventListener('input', e => { let d = e.target.value.replace(/\D/g,'').slice(0,11);
+  e.target.value = d.length > 6 ? `(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d; });
+['#aP30','#aP60'].forEach(s => $(s).addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g,'').slice(0,4)));
+
+const FOTOS = [];   // {blob, url}
+function reduzir(file){
+  return new Promise((ok, falha) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 1280, k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => b ? ok(b) : falha(), 'image/jpeg', .82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); falha(); };
+    img.src = u;
+  });
+}
+function desenharFotos(){
+  $$('#upGrid .up-item').forEach(el => el.remove());
+  FOTOS.forEach((f, i) => $('#upAdd').insertAdjacentHTML('beforebegin', `<div class="up-item"><img src="${f.url}" alt="Foto ${i+1}"><button type="button" data-rm="${i}" aria-label="Remover foto ${i+1}">×</button></div>`));
+  $('#upAdd').hidden = FOTOS.length >= 4;
+}
+$('#aFotos').addEventListener('change', async e => {
+  for (const file of [...e.target.files]){
+    if (FOTOS.length >= 4) break;
+    if (!/^image\//.test(file.type)) continue;
+    try { const blob = await reduzir(file); FOTOS.push({blob, url: URL.createObjectURL(blob)}); } catch(err){}
+  }
+  e.target.value = ''; desenharFotos();
+});
+$('#upGrid').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; const [f] = FOTOS.splice(+b.dataset.rm, 1); URL.revokeObjectURL(f.url); desenharFotos(); });
+
+const novoId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+$('#formAd').addEventListener('submit', async e => {
   e.preventDefault();
   const nome = $('#aNome').value.trim(), cid = $('#aCid').value.trim(), desc = $('#aDesc').value.trim();
+  const wa = $('#aWa').value.replace(/\D/g,''), p30 = $('#aP30').value, p60 = $('#aP60').value;
   const tecs = $$('#aTec .chip.on').map(c => c.dataset.t);
   const erros = [];
   if (nome.length < 3) erros.push('Preencha seu nome profissional.');
+  if (wa.length < 10) erros.push('Informe seu WhatsApp com DDD.');
+  if (!FOTOS.length) erros.push('Coloque pelo menos uma foto.');
   if (!tecs.length) erros.push('Escolha pelo menos uma técnica.');
-  if (!cid) erros.push('Informe a cidade ou o bairro.');
+  if (cid.length < 2) erros.push('Informe o bairro ou a região.');
+  if (!p30 && !p60) erros.push('Informe pelo menos um preço.');
   if (!$('#c18').checked) erros.push('Confirme que tem 18 anos ou mais.');
-  if (!$('#cRegra').checked) erros.push('Confirme que o anúncio é só de massagem profissional.');
+  if (!$('#cRegra').checked) erros.push('Confirme que as fotos são suas e o anúncio é só de massagem profissional.');
   const txt = (nome + ' ' + desc).toLowerCase();
   if (BLOQUEADAS.find(w => new RegExp('(^|[^a-zà-ú])' + w, 'i').test(txt))) erros.push('O texto tem termos que o site não aceita. Descreva apenas a massagem profissional.');
   if (/(https?:|www\.|@|\d{4,})/i.test(desc)) erros.push('Tire links, @ e telefone da descrição. O contato é pelo botão de agendar.');
-  if (erros.length){ $('#aErr').innerHTML = erros.join('<br>'); $('#aErr').style.display = 'block'; return; }
-  $('#aErr').style.display = 'none';
-  const msg = `Olá! Quero anunciar no Felinas Club.\n\n• Nome: ${nome}\n• Técnicas: ${tecs.join(', ')}\n• Região: ${cid}\n• Atendimento: ${$('#aLocal').value}\n• Plano: ${$('#aPlano').value}\n• Certificado: ${$('#cCert').checked ? 'Sim, envio a foto' : 'Não'}\n• Sobre mim: ${desc || '-'}\n\nTenho 18 anos ou mais e meu anúncio é só de massagem profissional. Vou enviar meu documento para verificação.`;
-  registrar({tipo:'cadastro', cliente_nome:nome, cliente_whats:'', profissional:nome, tecnica:tecs.join(', '), regiao:cid, mensagem:msg});
-  window.open(waLink(CONFIG.whatsappCentral, msg), '_blank', 'noopener');
+  const errBox = $('#aErr');
+  if (erros.length){ errBox.innerHTML = erros.join('<br>'); errBox.style.display = 'block'; return; }
+  errBox.style.display = 'none';
+  if (!SB){ errBox.textContent = 'O cadastro online ainda não está ligado ao banco.'; errBox.style.display = 'block'; return; }
+
+  const bt = $('#aEnviar'); bt.disabled = true;
+  try {
+    const caminhos = [];
+    for (let i = 0; i < FOTOS.length; i++){
+      bt.textContent = `Enviando foto ${i+1} de ${FOTOS.length}…`;
+      const caminho = `perfis/${novoId()}.jpg`;
+      const r = await fetch(`${SB}/storage/v1/object/felinas-fotos/${caminho}`, {method:'POST', headers:Object.assign({'Content-Type':'image/jpeg','x-upsert':'false'}, SB_H), body:FOTOS[i].blob});
+      if (!r.ok) throw new Error('foto');
+      caminhos.push(caminho);
+    }
+    bt.textContent = 'Salvando cadastro…';
+    const loc = $('#aLocal').value, plano = $('#aPlano').value;
+    const perfil = {nome, whatsapp:'55' + wa, tecnicas:tecs, regiao:cid, local: loc === 'ambos' ? ['estudio','domicilio'] : [loc],
+      p30: p30 ? 'R$ ' + p30 : null, p60: p60 ? 'R$ ' + p60 : null, descricao: desc || null, plano, fotos:caminhos};
+    const r = await fetch(`${SB}/rest/v1/felinas_perfis`, {method:'POST', headers:Object.assign({'Content-Type':'application/json','Prefer':'return=minimal'}, SB_H), body:JSON.stringify(perfil)});
+    if (!r.ok) throw new Error('perfil');
+
+    registrar({tipo:'cadastro', cliente_nome:nome, cliente_whats:wa, profissional:nome, tecnica:tecs.join(', '), regiao:cid, mensagem:'Cadastro com ' + caminhos.length + ' foto(s), plano ' + plano});
+    const cert = $('#cCert').checked;
+    const msg = `Olá! Acabei de cadastrar meu perfil no Felinas Club.\n\n• Nome: ${nome}\n• WhatsApp: ${$('#aWa').value}\n• Plano: ${plano}\n\nSegue meu documento com foto${cert ? ' e meu certificado de massoterapia' : ''} para verificação.`;
+    $('#aOkWa').href = waLink(CONFIG.whatsappCentral, msg);
+    $('#aOkCert').hidden = !cert;
+    $('#formAd').hidden = true; $('#aOk').hidden = false; $('#aOk').scrollIntoView({block:'center'});
+  } catch(err){
+    errBox.textContent = err.message === 'foto' ? 'Não conseguimos enviar uma das fotos. Use fotos JPG ou PNG e tente de novo.' : 'Não conseguimos salvar o cadastro. Confira sua internet e tente de novo.';
+    errBox.style.display = 'block';
+  } finally { bt.disabled = false; bt.textContent = 'Enviar cadastro'; }
 });
 
 /* ================== CONTROLE DE CONTATOS ================== */
@@ -658,7 +795,14 @@ const atualizaFab = () => fab.classList.toggle('show', passouTopo && !noForm);
 new IntersectionObserver(([en]) => { passouTopo = !en.isIntersecting; atualizaFab(); }, {threshold:.05}).observe($('#top'));
 new IntersectionObserver(([en]) => { noForm = en.isIntersecting; atualizaFab(); }, {threshold:.1}).observe($('#formAd'));
 
+$('#cards').addEventListener('scroll', e => {
+  const g = e.target; if (!g.classList || !g.classList.contains('pro-fotos')) return;
+  const i = Math.round(g.scrollLeft / g.clientWidth), dots = g.nextElementSibling;
+  if (dots && dots.classList.contains('pro-dots')) [...dots.children].forEach((d,k) => d.classList.toggle('on', k === i));
+}, true);
+
 render();
+carregarPerfis();
 </script>
 </body>
 </html>

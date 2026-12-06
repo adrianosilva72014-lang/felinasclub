@@ -63,6 +63,23 @@ textarea.inp{min-height:44px;resize:vertical;font-size:13px}
 .login img{width:110px;border-radius:50%;margin:0 auto 6px}
 .err{color:#ffb3b3;font-size:13px;min-height:18px}
 .more{display:block;margin:14px auto 0}
+.tabs{display:flex;gap:6px;margin:14px 0 4px}
+.tabs button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.tabs button.on{background:#f1f1f4;color:#0a0a0c}
+.badge-n{background:#ff5a5a;color:#fff;border-radius:99px;font-size:11.5px;padding:1px 8px}
+.badge-n[hidden]{display:none}
+#pFiltro{display:flex;gap:6px;overflow-x:auto;margin:14px 0;scrollbar-width:none}
+#pFiltro button{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:none;font-size:13px;font-weight:600;cursor:pointer}
+#pFiltro button.on{background:#f1f1f4;color:#0a0a0c}
+.p-fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.p-fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.p-fotos .sem{grid-column:1/-1;color:var(--mut);font-size:13px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px}
+.toggles label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.toggles input{width:18px;height:18px;accent-color:#eceaf0}
+.p-acts{display:flex;flex-wrap:wrap;gap:8px}
+.p-acts .btn,.p-acts .wa{flex:1;min-width:120px;text-align:center}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -81,11 +98,13 @@ textarea.inp{min-height:44px;resize:vertical;font-size:13px}
 <div id="vApp" hidden>
   <header><div class="wrap">
     <img src="assets/logo.jpg" alt="">
-    <h1 class="silver">Contatos</h1>
+    <h1 class="silver">Felinas Club</h1>
     <button class="btn" id="bCsv">⬇ Planilha</button>
     <button class="btn" id="bSair">Sair</button>
   </div></header>
   <main class="wrap">
+    <nav class="tabs"><button data-aba="contatos" class="on">Contatos</button><button data-aba="perfis">Perfis <span class="badge-n" id="nPend" hidden></span></button></nav>
+    <div id="tabContatos">
     <div class="demo" id="demo" hidden>⚠ <b>Modo demonstração:</b> o Supabase ainda não está configurado, então aqui só aparecem os contatos feitos <b>neste navegador</b>. Siga o LEIA-ME.md para ligar o banco.</div>
     <div class="stats">
       <div class="stat"><span>Hoje</span><b id="sHoje">0</b></div>
@@ -107,6 +126,11 @@ textarea.inp{min-height:44px;resize:vertical;font-size:13px}
     </div>
     <div class="list" id="list"></div>
     <button class="btn more" id="bMais" hidden>Carregar mais</button>
+    </div>
+    <div id="tabPerfis" hidden>
+      <div id="pFiltro"></div>
+      <div class="list" id="pList"></div>
+    </div>
   </main>
 </div>
 
@@ -213,7 +237,7 @@ async function iniciar(){
   if (DEMO){ $('#demo').hidden = false; $('#bSair').hidden = true; $('#vApp').hidden = false; return carregar(); }
   const { data:{ session } } = await sb.auth.getSession();
   $('#vLogin').hidden = !!session; $('#vApp').hidden = !session;
-  if (session){ carregar();
+  if (session){ carregar(); carregarPerfis();
     sb.channel('felinas_leads').on('postgres_changes', {event:'INSERT', schema:'public', table:'felinas_leads'}, p => { LEADS.unshift(p.new); desenhar(); }).subscribe(); }
 }
 $('#fLogin').addEventListener('submit', async e => {
@@ -223,6 +247,81 @@ $('#fLogin').addEventListener('submit', async e => {
   iniciar();
 });
 $('#bSair').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+/* ================== PERFIS (aprovação) ================== */
+const ST_PERFIL = {pendente:'Pendente', aprovado:'No ar', pausado:'Pausado', recusado:'Recusado'};
+let PERFIS = [], filtroPerfil = 'pendente';
+function trocarAba(aba){
+  $('#tabContatos').hidden = aba !== 'contatos'; $('#tabPerfis').hidden = aba !== 'perfis';
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.aba === aba));
+  $('#bCsv').hidden = aba !== 'contatos';
+  if (aba === 'perfis') carregarPerfis();
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) trocarAba(b.dataset.aba); });
+async function carregarPerfis(){
+  if (DEMO){ $('#pList').innerHTML = '<div class="empty">Ligue o Supabase para receber cadastros com fotos.</div>'; return; }
+  const { data, error } = await sb.from('felinas_perfis').select('*').order('created_at', {ascending:false}).limit(500);
+  if (error){ $('#pList').innerHTML = `<div class="empty">Erro ao carregar: ${esc(error.message)}</div>`; return; }
+  const caminhos = data.flatMap(p => p.fotos || []), urls = {};
+  if (caminhos.length){
+    const { data:assin } = await sb.storage.from('felinas-fotos').createSignedUrls(caminhos, 3600);
+    (assin || []).forEach(x => { if (x.signedUrl) urls[x.path] = x.signedUrl; });
+  }
+  PERFIS = data.map(p => Object.assign(p, {urls:(p.fotos || []).map(f => urls[f]).filter(Boolean)}));
+  desenharPerfis();
+}
+function desenharPerfis(){
+  const pend = PERFIS.filter(p => p.status === 'pendente').length;
+  $('#nPend').textContent = pend ? pend : ''; $('#nPend').hidden = !pend;
+  $('#pFiltro').innerHTML = Object.entries(ST_PERFIL).map(([k,v]) => `<button class="${k === filtroPerfil ? 'on' : ''}" data-f="${k}">${v} (${PERFIS.filter(p => p.status === k).length})</button>`).join('');
+  const lista = PERFIS.filter(p => p.status === filtroPerfil);
+  $('#pList').innerHTML = lista.length ? lista.map(p => {
+    const tel = (p.whatsapp || '').replace(/^55/, '');
+    const acoes = {
+      pendente: `<button class="btn pri" data-acao="aprovado" data-id="${p.id}">Aprovar e publicar</button><button class="btn" data-acao="recusado" data-id="${p.id}">Recusar</button>`,
+      aprovado: `<button class="btn" data-acao="pausado" data-id="${p.id}">Pausar</button>`,
+      pausado:  `<button class="btn pri" data-acao="aprovado" data-id="${p.id}">Publicar de novo</button>`,
+      recusado: `<button class="btn" data-acao="aprovado" data-id="${p.id}">Aprovar mesmo assim</button>`,
+    }[p.status];
+    return `<div class="lead perfil">
+      <div class="p-fotos">${p.urls.length ? p.urls.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('') : '<span class="sem">Sem fotos</span>'}</div>
+      <div class="l-top"><div><h3>${esc(p.nome)}</h3><div style="font-size:13px;color:#c9c9d2">${fmtTel(tel)} · ${esc(p.regiao)}</div></div><small>${fmtData(p.created_at)}</small></div>
+      <div class="info"><span>${esc((p.tecnicas || []).join(', '))}</span><span>${(p.local || []).map(l => l === 'estudio' ? 'Estúdio' : 'Domicílio').join(' e ')}</span><span>30 min ${esc(p.p30 || '-')}</span><span>60 min ${esc(p.p60 || '-')}</span><span>${esc(p.plano || '')}</span></div>
+      ${p.descricao ? `<p style="font-size:13.5px;color:#c9c9d2">${esc(p.descricao)}</p>` : ''}
+      <div class="toggles">
+        <label><input type="checkbox" data-tg="cert" data-id="${p.id}" ${p.cert ? 'checked' : ''}> Certificado verificado</label>
+        <label><input type="checkbox" data-tg="destaque" data-id="${p.id}" ${p.destaque ? 'checked' : ''}> Destaque (plano pago)</label>
+      </div>
+      <div class="p-acts">${acoes}<a class="wa" href="https://wa.me/${esc(p.whatsapp)}?text=${encodeURIComponent('Olá, ' + p.nome + '! Aqui é do Felinas Club, sobre seu cadastro.')}" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+      <textarea class="inp" data-pobs="${p.id}" maxlength="500" placeholder="Anotações (ex.: documento conferido, pagou plano em 06/12)">${esc(p.obs)}</textarea>
+      <button class="del" data-pdel="${p.id}">excluir perfil e fotos</button>
+    </div>`;
+  }).join('') : `<div class="empty">Nenhum perfil ${ST_PERFIL[filtroPerfil].toLowerCase()}.</div>`;
+}
+async function salvarPerfil(id, campos){
+  const p = PERFIS.find(x => x.id == id);
+  const { error } = await sb.from('felinas_perfis').update(campos).eq('id', id);
+  if (error) return alert('Não salvou: ' + error.message);
+  Object.assign(p, campos); desenharPerfis();
+}
+$('#pFiltro').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b){ filtroPerfil = b.dataset.f; desenharPerfis(); } });
+$('#pList').addEventListener('click', async e => {
+  const a = e.target.closest('[data-acao]'); if (a) return salvarPerfil(a.dataset.id, {status:a.dataset.acao});
+  const d = e.target.closest('[data-pdel]');
+  if (d){
+    const p = PERFIS.find(x => x.id == d.dataset.pdel);
+    if (!confirm(`Excluir o perfil de ${p.nome} e as fotos? Não dá para desfazer.`)) return;
+    if (p.fotos && p.fotos.length) await sb.storage.from('felinas-fotos').remove(p.fotos);
+    const { error } = await sb.from('felinas_perfis').delete().eq('id', p.id);
+    if (error) return alert('Não excluiu: ' + error.message);
+    PERFIS = PERFIS.filter(x => x !== p); desenharPerfis();
+  }
+});
+$('#pList').addEventListener('change', e => {
+  if (e.target.dataset.tg) salvarPerfil(e.target.dataset.id, {[e.target.dataset.tg]: e.target.checked});
+  if (e.target.dataset.pobs) salvarPerfil(e.target.dataset.pobs, {obs: e.target.value});
+});
+
 iniciar();
 </script>
 </body>

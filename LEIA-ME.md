@@ -19,6 +19,15 @@
 ### Esqueceu a senha
 Em Supabase → **Authentication → Users**, clique no seu e-mail e escolha **Send password recovery**, ou defina uma senha nova.
 
+
+## Perfis com fotos
+- A profissional se cadastra pelo site com **1 a 4 fotos**, WhatsApp, técnicas, região e preços. O perfil entra como **Pendente** e as fotos ficam privadas.
+- No painel, na aba **Perfis**, confira as fotos e o documento que ela mandar pelo WhatsApp e toque em **Aprovar e publicar**. O perfil aparece no site na hora.
+- Marque **Certificado verificado** quando ela enviar o certificado, e **Destaque** quando pagar o plano.
+- Use **Pausar** para tirar do ar sem apagar, ou **excluir perfil e fotos** para apagar de vez.
+- Enquanto não houver nenhum perfil aprovado, o site mostra os 5 perfis de **exemplo**. Eles somem sozinhos quando o primeiro perfil real for aprovado.
+- As fotos ficam no bucket `felinas-fotos` (privado, até 2 MB cada) e o site reduz cada uma antes de enviar.
+
 ## LGPD
 - O cliente só segue depois de autorizar o registro.
 - Se alguém pedir para apagar os dados, use **excluir contato** no painel.
