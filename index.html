@@ -3,248 +3,298 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Felinas Club · Massagem Profissional</title>
-<meta name="description" content="Anúncios de massoterapeutas profissionais: relaxante, modeladora, drenagem, shiatsu, pedras quentes e mais. Fale direto pelo WhatsApp.">
-<meta name="theme-color" content="#050506">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<title>Felinas Club · Massagem profissional</title>
+<meta name="description" content="Encontre massoterapeutas verificadas: relaxante, modeladora, drenagem, shiatsu, pedras quentes e mais. Agende direto pelo WhatsApp.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* ======= CONFIGURE AQUI (veja também o início do <script>) ======= */
+@font-face{font-family:Marcellus;src:url(assets/fonts/marcellus-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/fonts/figtree-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/fonts/figtree-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/fonts/figtree-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/fonts/figtree-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+
 :root{
-  --bg:#050506; --bg2:#0b0b0e; --card:#101014; --line:rgba(255,255,255,.09);
-  --txt:#f1f1f4; --mut:#9a9aa6;
-  --silver:linear-gradient(100deg,#8d8d95 0%,#ffffff 28%,#b9bac2 50%,#f4f4f7 70%,#7c7d86 100%);
-  --wa:#25d366;
-  --r:18px;
-  --f-disp:'Cinzel',serif; --f-body:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; --f-it:'Cormorant Garamond',Georgia,serif;
+  --ink:#000;            /* fundo, o mesmo preto do logo */
+  --satin:#141017;       /* superfícies */
+  --satin-2:#1d1822;     /* superfícies elevadas */
+  --chrome:#eceaf0;      /* texto principal */
+  --steel:#9a94a3;       /* texto secundário */
+  --line:rgba(236,234,240,.13);
+  --line-2:rgba(236,234,240,.28);
+  --wa:#2bd26b;
+  /* cromo de verdade: faixas horizontais com "linha do horizonte" */
+  --chrome-v:linear-gradient(180deg,#ffffff 0%,#e4e2e8 34%,#8a8592 50%,#d6d3db 64%,#f6f5f8 82%,#a7a2ae 100%);
+  --chrome-h:linear-gradient(100deg,#7e7987 0%,#f4f3f6 24%,#b4b0ba 48%,#ffffff 68%,#8d8896 100%);
+  --serif:Marcellus,'Trajan Pro',Georgia,serif;
+  --sans:Figtree,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--txt);font-family:var(--f-body);font-size:15px;line-height:1.5;overflow-x:hidden}
-input,select,textarea,button{font-family:var(--f-body);font-size:15px;color:inherit}
-a{color:inherit;text-decoration:none}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{background:var(--ink);color:var(--chrome);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+input,select,textarea,button{font:inherit;color:inherit}
+a{color:inherit}
 img{max-width:100%;display:block}
-.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
-section{padding:34px 0;position:relative}
-.silver{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
-.it{font-family:var(--f-it);font-style:italic;font-weight:600}
-h2{font-family:var(--f-disp);font-weight:700;font-size:clamp(24px,6.4vw,38px);line-height:1.1;letter-spacing:.5px;margin-bottom:6px}
-.sub{color:var(--mut);font-size:14px;margin-bottom:18px}
-.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:8px;display:block}
+:focus-visible{outline:2px solid var(--chrome);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 20px}
+.chrome{background:var(--chrome-v);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,7.4vw,46px);line-height:1.08;letter-spacing:.01em}
+.lede{color:var(--steel);max-width:34em;margin-top:8px}
+.sec{padding:56px 0}
+.sec+.sec{border-top:1px solid var(--line)}
+.sec-head{margin-bottom:24px}
+
+/* ---------- botões ---------- */
+.btn-chrome{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;
+  background:var(--chrome-h);color:#0c0a0e;font-weight:700;font-size:15.5px;text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.25),0 6px 24px rgba(236,234,240,.12)}
+.btn-chrome:active{transform:translateY(1px)}
+.wa-glyph{width:26px;height:26px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
+.wa-glyph svg{width:16px;height:16px}
+.btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);background:none;color:var(--chrome);font-weight:600;text-decoration:none;cursor:pointer}
+.link{color:var(--chrome);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;min-height:96svh;display:flex;align-items:center;padding:60px 0 40px;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:auto -20% -30% -20%;height:70%;background:radial-gradient(ellipse at 50% 100%,rgba(220,220,235,.16),transparent 65%);z-index:-1}
-.grid-bg{position:absolute;inset:0;z-index:-2;opacity:.35;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:38px 38px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%)}
-#sparks{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.hero .wrap{text-align:center}
-.logo{width:min(56vw,230px);aspect-ratio:1;border-radius:50%;margin:0 auto 18px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 60px rgba(230,230,245,.18);animation:float 6s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-6px)}}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px;font-weight:600;margin-bottom:16px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-.hero h1{font-family:var(--f-disp);font-weight:900;font-size:clamp(30px,9vw,60px);line-height:1.02;letter-spacing:1px}
-.hero h1 .it{display:block;font-size:.72em;letter-spacing:0;margin-top:4px}
-.hero p.lead{color:#c9c9d2;max-width:460px;margin:14px auto 22px;font-size:15px}
-.btns{display:grid;gap:10px;max-width:420px;margin:0 auto}
-.btn-wa{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:13px 18px;border-radius:16px;background:linear-gradient(135deg,#1fb956,#25d366);color:#04140a;text-align:left;box-shadow:0 10px 30px rgba(37,211,102,.25)}
-.btn-wa svg{width:50px;height:50px;flex:none}
-.btn-wa b{display:block;font-size:19px;font-weight:800;line-height:1.1}
-.btn-wa small{font-size:12.5px;font-weight:600;opacity:.8}
-.btn-wa::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.4s infinite}
-@keyframes shine{60%,100%{left:130%}}
-.btn-ghost{display:block;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.22);font-weight:700;font-size:14px;letter-spacing:.5px;background:rgba(255,255,255,.03)}
-.btn-ghost:active{background:rgba(255,255,255,.08)}
-.stats{display:flex;justify-content:center;gap:22px;margin-top:22px;font-size:11px;color:var(--mut);letter-spacing:1px;text-transform:uppercase}
-.stats b{display:block;font-family:var(--f-disp);font-size:18px;color:var(--txt);letter-spacing:0}
+.hero{position:relative;overflow:hidden;padding:28px 0 56px;text-align:center;isolation:isolate}
+.ring{position:absolute;left:50%;top:-40px;width:min(150vw,780px);aspect-ratio:1;transform:translateX(-50%);z-index:-1;pointer-events:none}
+.ring path{fill:none;stroke:url(#gRing);stroke-linecap:round}
+.ring .a1{stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s .2s cubic-bezier(.6,0,.2,1) forwards}
+.ring .a2{stroke-width:1;opacity:.5;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .5s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:radial-gradient(60% 80% at 50% 100%,rgba(120,100,140,.18),transparent 70%);z-index:-2}
+.logo{width:min(44vw,190px);aspect-ratio:1;border-radius:50%;margin:0 auto 26px;box-shadow:0 0 80px rgba(236,234,240,.12)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,11.5vw,84px);line-height:.98;letter-spacing:.005em;max-width:11ch;margin:0 auto;
+  background:var(--chrome-v);background-size:100% .98em;background-repeat:repeat-y;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+.hero .lede{margin:16px auto 28px;font-size:17px;max-width:28em;color:#bdb7c4}
 
-/* ---------- TICKER ---------- */
-.ticker{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:12px 0}
-.ticker-track{display:flex;gap:34px;width:max-content;animation:tick 32s linear infinite;font-family:var(--f-disp);font-weight:700;letter-spacing:2px;font-size:14px;text-transform:uppercase}
-.ticker-track span{display:flex;align-items:center;gap:34px;white-space:nowrap}
-.ticker-track span::after{content:"✦";color:#777}
-@keyframes tick{to{transform:translateX(-50%)}}
+.finder{max-width:560px;margin:0 auto;background:rgba(20,16,23,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line-2);border-radius:28px;padding:10px;display:grid;gap:8px;text-align:left}
+.finder .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f-field{background:var(--satin-2);border-radius:18px;padding:9px 14px 10px;position:relative}
+.f-field span{display:block;font-size:12.5px;color:var(--steel);font-weight:500}
+.f-field select{width:100%;border:0;background:none;appearance:none;-webkit-appearance:none;font-weight:600;font-size:15.5px;padding-right:18px;cursor:pointer;outline:none}
+.f-field::after{content:"";position:absolute;right:15px;bottom:17px;width:7px;height:7px;border-right:1.5px solid var(--steel);border-bottom:1.5px solid var(--steel);transform:rotate(45deg)}
+.f-field select option{background:#1d1822;color:var(--chrome)}
+.finder .btn-chrome{width:100%}
+.hero-foot{margin-top:18px;font-size:14.5px;color:var(--steel)}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:34px;font-size:14px;color:#bdb7c4}
+.trust li{list-style:none;display:flex;align-items:center;gap:8px}
+.trust li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--chrome-h)}
 
-/* ---------- FILTROS + CARDS ---------- */
-.filters{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+/* ---------- TÉCNICAS ---------- */
+.tec-list{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+@media(min-width:720px){.tec-list{grid-template-columns:1fr 1fr;column-gap:40px}}
+.tec{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:16px 2px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;width:100%}
+.tec b{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2}
+.tec small{grid-column:1;color:var(--steel);font-size:14.5px}
+.press{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:12px;color:var(--steel)}
+.press i{display:flex;gap:3px}
+.press i u{display:block;width:16px;height:4px;border-radius:2px;background:var(--line-2)}
+.press i u.on{background:var(--chrome-h)}
+.tec:hover b{text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:5px}
+
+/* ---------- PROFISSIONAIS ---------- */
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;margin-bottom:10px;scrollbar-width:none;scroll-snap-type:x proximity}
 .filters::-webkit-scrollbar{display:none}
-.chip{flex:none;scroll-snap-align:start;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
-.chip.on{background:#f1f1f4;color:#0a0a0c;border-color:#fff}
-.row-sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.sel{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);appearance:none;-webkit-appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
-.cards{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
-@media(min-width:960px){.cards{grid-template-columns:1fr 1fr 1fr}}
-.card{background:linear-gradient(180deg,#121217,#0c0c10);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative;overflow:hidden}
-.card.destaque{border-color:rgba(255,255,255,.28);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 12px 40px rgba(200,200,220,.08)}
-.card-top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
-.ava{width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--f-disp);font-weight:900;font-size:20px;color:#0a0a0c;background:var(--silver)}
-.card h3{font-size:16.5px;font-weight:800;line-height:1.2}
-.card .loc{font-size:12.5px;color:var(--mut)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.tag{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
-.ver{font-size:11px;font-weight:700;color:#7ee2a5}
-.flag{position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:6px;background:#2a2a31;color:#bbb}
-.flag.gold{background:var(--silver);color:#0b0b0d}
-.prices{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
-.price{background:rgba(255,255,255,.035);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mut)}
-.price b{display:block;color:var(--txt);font-size:15px}
-.card-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
-.mini-wa{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:12px;background:var(--wa);color:#04140a;font-weight:800;font-size:14px}
-.mini-wa svg{width:20px;height:20px}
-.rep{padding:11px 12px;border-radius:12px;border:1px solid var(--line);font-size:12px;color:var(--mut);background:none;cursor:pointer}
-.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:30px 10px;border:1px dashed var(--line);border-radius:var(--r)}
+.chip{flex:none;scroll-snap-align:start;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:14.5px;font-weight:500;cursor:pointer;color:#cfcad6}
+.chip.on{background:var(--chrome);color:#0c0a0e;border-color:var(--chrome);font-weight:700}
+.row-sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.sel{width:100%;min-height:46px;padding:0 36px 0 14px;border-radius:14px;border:1px solid var(--line);background:var(--satin);appearance:none;-webkit-appearance:none;font-size:15px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239a94a3' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.count{color:var(--steel);font-size:14.5px;margin:-8px 0 16px}
+.cards{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:700px){.cards{grid-template-columns:1fr 1fr;gap:18px}}
+.pro{position:relative;background:var(--satin);border-radius:24px;padding:20px;display:grid;gap:14px}
+.pro.destaque{background:linear-gradient(var(--satin),var(--satin)) padding-box,var(--chrome-h) border-box;border:1px solid transparent}
+.pro-head{display:flex;gap:14px;align-items:center}
+.mono{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-size:24px;color:var(--chrome);
+  background:radial-gradient(circle at 50% 40%,#2a2430,#0d0a10);box-shadow:inset 0 0 0 1.5px rgba(236,234,240,.55),0 0 0 4px var(--satin),0 0 0 5px var(--line)}
+.pro h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.15}
+.pro-meta{font-size:14px;color:var(--steel)}
+.flag{position:absolute;top:18px;right:18px;font-size:12px;font-weight:600;color:var(--steel);border:1px dashed var(--line-2);border-radius:8px;padding:2px 8px}
+.flag.top{color:#0c0a0e;background:var(--chrome-h);border:0}
+.pro-tec{font-size:15px;font-weight:600;color:#ddd8e3}
+.pro-desc{font-size:14.5px;color:var(--steel);max-width:40em}
+.pro-preco{display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pro-preco div{flex:1;padding:10px 0}
+.pro-preco div+div{border-left:1px solid var(--line);padding-left:16px}
+.pro-preco dt{font-size:13px;color:var(--steel)}
+.pro-preco dd{font-family:var(--serif);font-size:22px}
+.pro-ver{font-size:13.5px;color:#a8e6bf;display:flex;align-items:center;gap:6px}
+.pro-acts{display:flex;align-items:center;gap:16px}
+.pro-acts .btn-chrome{flex:1}
+.rep{font-size:13.5px;color:var(--steel);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.empty{grid-column:1/-1;padding:30px 20px;border:1px dashed var(--line-2);border-radius:24px;color:var(--steel)}
+.empty strong{display:block;color:var(--chrome);font-weight:600;margin-bottom:4px}
 
 /* ---------- QUIZ ---------- */
-.quiz{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:20px;max-width:620px}
-.q-step{display:none}.q-step.on{display:block;animation:fade .35s}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}}
-.q-step h3{font-size:17px;font-weight:800;margin-bottom:12px}
+@media(min-width:880px){.split{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}}
+.quiz{background:var(--satin);border-radius:28px;padding:22px;margin-top:22px}
+@media(min-width:880px){.quiz{margin-top:0}}
+.q-step{display:none}.q-step.on{display:block}
+.q-prog{font-size:13.5px;color:var(--steel);margin-bottom:6px}
+.q-step h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;margin-bottom:16px}
 .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.q-opts button{padding:14px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13.5px;cursor:pointer;text-align:center}
-.q-opts button:active{background:#1c1c22}
-.q-bar{height:3px;background:var(--line);border-radius:3px;margin-bottom:16px;overflow:hidden}
-.q-bar i{display:block;height:100%;width:0;background:var(--silver);transition:.3s}
-.q-res .big{font-family:var(--f-disp);font-size:26px;font-weight:900;margin:4px 0 6px}
-.q-res p{color:#c9c9d2;font-size:14px;margin-bottom:14px}
-.q-res .btns{margin:0}
+.q-opts button{min-height:56px;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--satin-2);font-weight:600;font-size:15px;cursor:pointer}
+.q-opts button:hover{border-color:var(--line-2)}
+.q-res .big{font-family:var(--serif);font-size:38px;line-height:1.05;margin:2px 0 8px}
+.q-res p{color:#bdb7c4;margin-bottom:18px}
+.q-res .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
 /* ---------- PLANOS ---------- */
-.plans{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
-.plans::-webkit-scrollbar{display:none}
-.plan{flex:0 0 78%;max-width:300px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
-.plan.hot{border-color:rgba(255,255,255,.35);background:linear-gradient(180deg,#17171d,#0e0e12)}
-.plan h3{font-family:var(--f-disp);font-size:19px}
-.plan .val{font-family:var(--f-disp);font-size:30px;font-weight:900;margin:6px 0}
-.plan .val small{font-family:var(--f-body);font-size:12px;color:var(--mut);font-weight:500}
-.plan ul{list-style:none;font-size:13.5px;color:#cfcfd6;display:grid;gap:6px;margin-bottom:14px}
-.plan li::before{content:"✦ ";color:#888}
-.plan .btn-ghost{text-align:center;padding:11px}
+.plans{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.plans{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.plan{border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.plan.hot{background:linear-gradient(var(--satin),var(--satin)) padding-box,var(--chrome-h) border-box;border-color:transparent}
+.plan-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.plan h3{font-family:var(--serif);font-weight:400;font-size:24px}
+.plan .tag{font-size:12px;font-weight:700;color:#0c0a0e;background:var(--chrome-h);padding:3px 10px;border-radius:999px}
+.plan .val{font-family:var(--serif);font-size:40px;line-height:1}
+.plan .val small{font-family:var(--sans);font-size:14px;color:var(--steel);margin-left:4px}
+.plan ul{list-style:none;display:grid;gap:8px;font-size:15px;color:#cfcad6;flex:1}
+.plan li{padding-left:18px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:1.5px;background:var(--steel)}
 
-/* ---------- FORM ANUNCIAR ---------- */
-.form{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:12px;max-width:620px}
-.form label{font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--mut);text-transform:uppercase;display:block;margin-bottom:6px}
-.inp{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card);outline:none}
-.inp:focus{border-color:rgba(255,255,255,.4)}
-textarea.inp{min-height:84px;resize:vertical}
+/* ---------- FORM ---------- */
+.form{background:var(--satin);border-radius:28px;padding:22px;display:grid;gap:16px;margin-top:22px}
+@media(min-width:880px){.form{margin-top:0}}
+.fl{font-size:14px;font-weight:600;color:#cfcad6;display:block;margin-bottom:7px}
+.inp{width:100%;min-height:48px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--ink);outline:none;font-size:15.5px}
+.inp:focus{border-color:var(--line-2)}
+textarea.inp{min-height:96px;resize:vertical}
+.form .row-sel{margin:0}
 .chips-wrap{display:flex;flex-wrap:wrap;gap:6px}
-.chips-wrap .chip{padding:8px 12px;font-size:12.5px}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#cfcfd6;text-transform:none!important;letter-spacing:0!important;font-weight:500!important}
-.check input{width:20px;height:20px;flex:none;accent-color:#e9e9ee;margin-top:1px}
-.err{display:none;background:rgba(255,80,80,.1);border:1px solid rgba(255,90,90,.35);color:#ffb3b3;padding:10px 12px;border-radius:12px;font-size:13px}
-.form .btn-wa{border:0;cursor:pointer;width:100%}
+.chips-wrap .chip{min-height:36px;font-size:14px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#cfcad6;cursor:pointer}
+.check input{width:20px;height:20px;flex:none;accent-color:#eceaf0;margin-top:2px}
+.err{display:none;background:rgba(255,90,90,.08);border:1px solid rgba(255,110,110,.35);color:#ffc2c2;padding:12px 14px;border-radius:14px;font-size:14.5px}
+.form .btn-chrome{width:100%}
+.form-note{font-size:13.5px;color:var(--steel);text-align:center}
 
-/* ---------- REGRAS (acordeão) ---------- */
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
-summary{list-style:none;cursor:pointer;padding:15px 16px;font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;align-items:center}
+/* ---------- REGRAS ---------- */
+.rules{max-width:760px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 2px;font-family:var(--serif);font-size:21px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:20px;color:var(--mut);transition:.2s}
-details[open] summary::after{transform:rotate(45deg)}
-details .body{padding:0 16px 16px;color:#c9c9d2;font-size:14px}
-details .body ul{padding-left:18px;display:grid;gap:4px}
-.no-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.no-list span{font-size:12px;padding:4px 9px;border-radius:99px;background:rgba(255,80,80,.1);border:1px solid rgba(255,90,90,.3);color:#ffb3b3;text-decoration:line-through}
+summary::after{content:"";width:10px;height:10px;border-right:1.5px solid var(--steel);border-bottom:1.5px solid var(--steel);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:6px}
+details[open] summary::after{transform:rotate(225deg)}
+details .body{padding:0 2px 20px;color:#bdb7c4;font-size:15.5px}
+details .body ul{padding-left:20px;display:grid;gap:6px}
+.no-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.no-list s{font-size:13.5px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,110,110,.35);color:#ffb3b3}
 
-/* ---------- RODAPÉ / BARRA ---------- */
-footer{border-top:1px solid var(--line);padding:30px 0 110px;text-align:center}
-.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
-.foot-grid a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;font-size:13px;font-weight:600}
-.foot-grid a span{display:block;font-size:11px;color:var(--mut);font-weight:500}
-footer small{color:#66666f;font-size:11.5px;display:block;max-width:520px;margin:0 auto}
-.fab{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:8px;transform:translateY(140%);transition:transform .35s;max-width:520px;margin:0 auto}
+/* ---------- RODAPÉ ---------- */
+footer{border-top:1px solid var(--line);padding:44px 0 120px}
+.foot{display:grid;gap:26px}
+@media(min-width:760px){.foot{grid-template-columns:auto 1fr;gap:48px;align-items:start}}
+.foot img{width:92px;border-radius:50%}
+.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.foot nav a{text-decoration:none;font-weight:600}
+.foot nav a span{display:block;font-weight:400;font-size:14px;color:var(--steel)}
+.legal{font-size:13px;color:#6f6a77;margin-top:26px;max-width:46em}
+
+/* ---------- barra fixa ---------- */
+.fab{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:8px;max-width:480px;margin:0 auto;
+  transform:translateY(150%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .fab.show{transform:none}
-.fab a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:16px;font-weight:800;font-size:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.fab .a1{background:var(--wa);color:#04140a;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.fab .a2{background:rgba(20,20,26,.85);border:1px solid rgba(255,255,255,.2);flex:.8}
-.fab svg{width:20px;height:20px}
+.fab .btn-chrome{flex:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px rgba(0,0,0,.6)}
+.fab .btn-line{background:rgba(20,16,23,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 
-.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
 .modal[hidden]{display:none}
-.modal-box{position:relative;width:100%;max-width:440px;background:#0e0e12;border:1px solid rgba(255,255,255,.14);border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));display:grid;gap:8px;animation:up .3s}
-@media(min-width:600px){.modal{align-items:center}.modal-box{border-radius:22px}}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
-.modal-box h3{font-size:19px;font-weight:800}
-.m-sub{font-size:13px;color:var(--mut);margin-bottom:4px}
-.modal-box>label:not(.check){font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
-.m-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;font-size:22px;cursor:pointer;color:var(--mut)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-@media(min-width:900px){.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}}
+.modal-box{position:relative;width:100%;max-width:460px;background:var(--satin);border:1px solid var(--line);border-radius:28px 28px 0 0;padding:26px 20px calc(22px + env(safe-area-inset-bottom));display:grid;gap:10px;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:600px){.modal{align-items:center}.modal-box{border-radius:28px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.modal-box h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;padding-right:40px}
+.m-sub{font-size:14.5px;color:var(--steel);margin-bottom:4px}
+.m-x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--steel)}
+.modal-box .btn-chrome{width:100%;margin-top:4px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ring path{stroke-dashoffset:0!important}}
 </style>
 </head>
 <body>
 
-<!-- ================= HERO ================= -->
 <header class="hero" id="top">
-  <div class="grid-bg"></div>
-  <canvas id="sparks"></canvas>
+  <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#8a8592"/><stop offset=".7" stop-color="#f4f3f6"/><stop offset="1" stop-color="#5d5864"/>
+    </linearGradient></defs>
+    <path class="a1" pathLength="1" d="M65.73 6.77 A46 46 0 1 1 6.77 65.73"/>
+    <path class="a2" pathLength="1" d="M7.16 53.75 A43 43 0 0 1 46.25 7.16"/>
+  </svg>
   <div class="wrap">
-    <img class="logo" src="assets/logo.jpg" alt="Felinas Club">
-    <div class="badge"><span class="dot"></span><span id="status">Profissionais atendendo hoje</span></div>
-    <h1><span class="silver">MASSAGEM</span><span class="it silver">profissional perto de você</span></h1>
-    <p class="lead">Encontre massoterapeutas verificadas — relaxante, modeladora, drenagem, shiatsu e mais. Veja técnicas e valores e fale direto pelo WhatsApp.</p>
-    <div class="btns">
-      <a href="#anuncios" class="btn-wa" id="heroFind">
-        <svg viewBox="0 0 24 24" fill="#04140a"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
-        <span><b>Encontrar massagem</b><small>Filtre por técnica e região</small></span>
-      </a>
-      <a href="#anunciar" class="btn-ghost">✦ SOU MASSOTERAPEUTA — QUERO ANUNCIAR</a>
-    </div>
-    <div class="stats">
-      <div><b>100%</b>Sem conteúdo adulto</div>
-      <div><b>18+</b>Perfis verificados</div>
-      <div><b>Direto</b>no WhatsApp</div>
-    </div>
+    <img class="logo" src="assets/logo.jpg" alt="Felinas Club" width="190" height="190">
+    <h1>Massagem profissional perto de você</h1>
+    <p class="lede">Massoterapeutas verificadas, com técnica, preço e região à vista. Escolha e agende direto pelo WhatsApp.</p>
+
+    <form class="finder" id="finder">
+      <div class="row">
+        <label class="f-field"><span>Técnica</span><select id="hTec"></select></label>
+        <label class="f-field"><span>Região</span><select id="hReg"></select></label>
+      </div>
+      <button class="btn-chrome" type="submit">Ver profissionais</button>
+    </form>
+    <p class="hero-foot">É massoterapeuta? <a class="link" href="#anunciar">Anuncie seu atendimento</a></p>
+
+    <ul class="trust">
+      <li>Perfis verificados com documento</li>
+      <li>Certificado de massoterapia em destaque</li>
+      <li>Somente massagem profissional</li>
+    </ul>
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
-
-<!-- ================= ANÚNCIOS ================= -->
-<section id="anuncios">
+<section class="sec" id="tecnicas">
   <div class="wrap">
-    <span class="eyebrow">Anúncios</span>
-    <h2>Escolha sua <span class="it silver">massagem</span></h2>
-    <p class="sub">Toque numa técnica para filtrar. Os perfis em destaque aparecem primeiro.</p>
-    <div class="filters" id="fTec"></div>
+    <div class="sec-head">
+      <h2 class="chrome">Escolha pela técnica</h2>
+      <p class="lede">Toque numa técnica para ver quem atende. A barrinha mostra a pressão de cada massagem.</p>
+    </div>
+    <div class="tec-list" id="tecList"></div>
+  </div>
+</section>
+
+<section class="sec" id="anuncios">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="chrome">Profissionais</h2></div>
+    <div class="filters" id="fTec" role="toolbar" aria-label="Filtrar por técnica"></div>
     <div class="row-sel">
       <select class="sel" id="fCid" aria-label="Região"></select>
       <select class="sel" id="fLocal" aria-label="Local de atendimento">
-        <option value="">Qualquer local</option>
+        <option value="">Estúdio ou domicílio</option>
         <option value="estudio">No estúdio</option>
         <option value="domicilio">A domicílio</option>
       </select>
     </div>
+    <p class="count" id="count"></p>
     <div class="cards" id="cards"></div>
   </div>
 </section>
 
-<!-- ================= QUIZ ================= -->
-<section id="quiz">
-  <div class="wrap two">
+<section class="sec" id="quiz">
+  <div class="wrap split">
     <div>
-      <span class="eyebrow">Em dúvida?</span>
-      <h2>Qual massagem é <span class="it silver">ideal pra você</span></h2>
-      <p class="sub">Responda 3 perguntas rápidas e veja a técnica recomendada e quem atende.</p>
+      <h2 class="chrome">Não sabe qual escolher?</h2>
+      <p class="lede">Responda três perguntas e indicamos a técnica que combina com o que você precisa hoje.</p>
     </div>
     <div class="quiz" id="quizBox">
-      <div class="q-bar"><i id="qBar"></i></div>
       <div class="q-step on" data-q="0">
-        <h3>1. O que você mais quer sentir?</h3>
+        <p class="q-prog">Pergunta 1 de 3</p>
+        <h3>O que você quer sentir depois da sessão?</h3>
         <div class="q-opts">
-          <button data-v="relax">Relaxar a mente</button>
-          <button data-v="dor">Aliviar dor / tensão</button>
-          <button data-v="corpo">Modelar o corpo</button>
-          <button data-v="inchaco">Desinchar</button>
+          <button data-v="relax">Mente tranquila</button>
+          <button data-v="dor">Menos dor e tensão</button>
+          <button data-v="corpo">Corpo mais definido</button>
+          <button data-v="inchaco">Menos inchaço</button>
         </div>
       </div>
       <div class="q-step" data-q="1">
-        <h3>2. Pressão que você prefere?</h3>
+        <p class="q-prog">Pergunta 2 de 3</p>
+        <h3>Que pressão você prefere?</h3>
         <div class="q-opts">
           <button data-v="leve">Leve</button>
           <button data-v="media">Média</button>
@@ -253,129 +303,122 @@ footer small{color:#66666f;font-size:11.5px;display:block;max-width:520px;margin
         </div>
       </div>
       <div class="q-step" data-q="2">
-        <h3>3. Você treina ou faz esforço físico?</h3>
+        <p class="q-prog">Pergunta 3 de 3</p>
+        <h3>Você treina ou faz esforço físico?</h3>
         <div class="q-opts">
           <button data-v="sim">Sim, com frequência</button>
           <button data-v="nao">Não muito</button>
         </div>
       </div>
       <div class="q-step q-res" data-q="3">
-        <span class="eyebrow">Sua recomendação</span>
-        <div class="big silver" id="qTit">—</div>
+        <p class="q-prog">Indicamos para você</p>
+        <div class="big chrome" id="qTit">—</div>
         <p id="qTxt"></p>
-        <div class="btns">
-          <a class="btn-wa" id="qBtn" href="#anuncios">
-            <svg viewBox="0 0 24 24" fill="#04140a"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
-            <span><b>Ver quem faz</b><small id="qSub">Filtrar anúncios</small></span>
-          </a>
-          <button class="btn-ghost" id="qAgain" style="cursor:pointer">Refazer o teste</button>
+        <div class="acts">
+          <a class="btn-chrome" id="qBtn" href="#anuncios"><span id="qSub">Ver quem faz</span></a>
+          <button class="btn-line" id="qAgain" type="button">Refazer</button>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= PLANOS ================= -->
-<section id="planos">
+<section class="sec" id="planos">
   <div class="wrap">
-    <span class="eyebrow">Para profissionais</span>
-    <h2>Planos de <span class="it silver">anúncio</span></h2>
-    <p class="sub">Deslize para ver os planos →</p>
+    <div class="sec-head">
+      <h2 class="chrome">Anuncie seu atendimento</h2>
+      <p class="lede">Para massoterapeutas. Comece grátis e destaque seu perfil quando quiser mais clientes.</p>
+    </div>
     <div class="plans" id="plans"></div>
   </div>
 </section>
 
-<!-- ================= ANUNCIAR ================= -->
-<section id="anunciar">
-  <div class="wrap two">
+<section class="sec" id="anunciar">
+  <div class="wrap split">
     <div>
-      <span class="eyebrow">Cadastro</span>
-      <h2>Anuncie sua <span class="it silver">massagem</span></h2>
-      <p class="sub">Preencha e envie pelo WhatsApp. Nossa equipe confere seus dados e publica seu perfil. Anúncios com conteúdo sensual são recusados.</p>
+      <h2 class="chrome">Cadastre seu perfil</h2>
+      <p class="lede">Preencha e envie pelo WhatsApp. A equipe confere seu documento e publica o perfil. Anúncios com conteúdo sensual são recusados.</p>
     </div>
     <form class="form" id="formAd" novalidate>
-      <div><label for="aNome">Nome profissional</label><input class="inp" id="aNome" maxlength="40" placeholder="Ex.: Camila Andrade"></div>
-      <div><label>Técnicas que você faz</label><div class="chips-wrap" id="aTec"></div></div>
-      <div class="row-sel" style="margin:0">
-        <div><label for="aCid">Cidade / bairro</label><input class="inp" id="aCid" maxlength="40" placeholder="Ex.: Centro"></div>
-        <div><label for="aLocal">Atendimento</label>
+      <div><label class="fl" for="aNome">Nome profissional</label><input class="inp" id="aNome" maxlength="40" placeholder="Como você quer aparecer"></div>
+      <div><span class="fl">Técnicas que você faz</span><div class="chips-wrap" id="aTec"></div></div>
+      <div class="row-sel">
+        <div><label class="fl" for="aCid">Cidade ou bairro</label><input class="inp" id="aCid" maxlength="40"></div>
+        <div><label class="fl" for="aLocal">Onde atende</label>
           <select class="sel" id="aLocal"><option>No estúdio</option><option>A domicílio</option><option>Estúdio e domicílio</option></select></div>
       </div>
-      <div><label for="aPlano">Plano</label><select class="sel" id="aPlano"></select></div>
-      <div><label for="aDesc">Descrição curta</label><textarea class="inp" id="aDesc" maxlength="240" placeholder="Sua formação, experiência e como é o atendimento."></textarea></div>
-      <label class="check"><input type="checkbox" id="c18"> Tenho 18 anos ou mais e vou enviar documento com foto para verificação.</label>
-      <label class="check"><input type="checkbox" id="cCert"> Tenho certificado de curso de massoterapia (vou enviar foto).</label>
-      <label class="check"><input type="checkbox" id="cRegra"> Li e aceito as regras: meu anúncio é só de massagem profissional, sem qualquer serviço sexual.</label>
-      <div class="err" id="aErr"></div>
-      <button type="submit" class="btn-wa">
-        <svg viewBox="0 0 32 32"><path fill="#04140a" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/></svg>
-        <span><b>Enviar cadastro</b><small>Abre o WhatsApp com tudo preenchido</small></span>
-      </button>
+      <div><label class="fl" for="aPlano">Plano</label><select class="sel" id="aPlano"></select></div>
+      <div><label class="fl" for="aDesc">Sobre você</label><textarea class="inp" id="aDesc" maxlength="240" placeholder="Formação, experiência e como é o atendimento"></textarea></div>
+      <label class="check"><input type="checkbox" id="c18"> Tenho 18 anos ou mais e vou enviar um documento com foto.</label>
+      <label class="check"><input type="checkbox" id="cCert"> Tenho certificado de curso de massoterapia e vou enviar uma foto.</label>
+      <label class="check"><input type="checkbox" id="cRegra"> Meu anúncio é só de massagem profissional, sem qualquer serviço sexual.</label>
+      <div class="err" id="aErr" role="alert"></div>
+      <button type="submit" class="btn-chrome"><span class="wa-glyph" aria-hidden="true"></span>Enviar cadastro pelo WhatsApp</button>
     </form>
   </div>
 </section>
 
-<!-- ================= REGRAS ================= -->
-<section id="regras">
-  <div class="wrap" style="max-width:760px">
-    <span class="eyebrow">Transparência</span>
-    <h2>Regras do <span class="it silver">site</span></h2>
-    <p class="sub">O Felinas Club anuncia apenas massagem terapêutica, estética e relaxante.</p>
+<section class="sec" id="regras">
+  <div class="wrap rules">
+    <div class="sec-head">
+      <h2 class="chrome">Regras do site</h2>
+      <p class="lede">O Felinas Club anuncia apenas massagem terapêutica, estética e relaxante.</p>
+    </div>
     <details open><summary>O que não é permitido</summary><div class="body">
       <ul>
-        <li>Oferecer ou insinuar qualquer serviço sexual ou "acompanhante".</li>
-        <li>Fotos de lingerie, nudez, poses sensuais ou foco no corpo.</li>
-        <li>Termos de duplo sentido. Exemplos que bloqueamos:</li>
+        <li>Oferecer ou insinuar qualquer serviço sexual.</li>
+        <li>Fotos de lingerie, nudez ou poses sensuais.</li>
+        <li>Termos de duplo sentido, como estes:</li>
       </ul>
-      <div class="no-list"><span>final feliz</span><span>tântrica</span><span>nuru</span><span>sensual</span><span>lingam</span><span>body to body</span><span>completa</span></div>
+      <div class="no-list"><s>final feliz</s><s>tântrica</s><s>nuru</s><s>sensual</s><s>lingam</s><s>body to body</s></div>
     </div></details>
     <details><summary>Quem pode anunciar</summary><div class="body">
-      Somente maiores de 18 anos, com documento com foto verificado pela equipe. Preferência para quem tem certificado de massoterapia — esses perfis ganham o selo <b class="ver">✔ Certificado verificado</b>.
+      Maiores de 18 anos, com documento com foto conferido pela equipe. Quem envia certificado de massoterapia ganha o selo de certificado verificado.
     </div></details>
     <details><summary>Denúncias</summary><div class="body">
-      Todo anúncio tem o botão <b>Denunciar</b>. Ao receber denúncia, o anúncio é analisado e, se violar as regras, é removido sem reembolso.
+      Todo perfil tem o link Denunciar. A equipe analisa e remove o anúncio que não seguir as regras, sem reembolso.
     </div></details>
-    <details><summary>Dicas para quem vai receber a massagem</summary><div class="body">
+    <details><summary>Antes da sua sessão</summary><div class="body">
       <ul>
-        <li>Combine valor, duração e endereço pelo WhatsApp antes.</li>
-        <li>Informe lesões, gravidez ou problemas de saúde à profissional.</li>
+        <li>Combine valor, duração e endereço pelo WhatsApp.</li>
+        <li>Conte à profissional sobre lesões, gravidez ou problemas de saúde.</li>
         <li>Se alguém oferecer algo fora das regras, denuncie.</li>
       </ul>
     </div></details>
   </div>
 </section>
 
-<!-- ================= RODAPÉ ================= -->
 <footer>
   <div class="wrap">
-    <img src="assets/logo.jpg" alt="Felinas Club" style="width:84px;border-radius:50%;margin:0 auto">
-    <div class="foot-grid">
-      <a id="fWa" href="#" target="_blank" rel="noopener">WhatsApp<span>Atendimento</span></a>
-      <a id="fIg" href="#" target="_blank" rel="noopener">Instagram<span id="fIgTxt">@felinasclub</span></a>
-      <a href="#anunciar">Anunciar<span>Cadastro de profissional</span></a>
-      <a href="#regras">Regras<span>e denúncias</span></a>
+    <div class="foot">
+      <img src="assets/logo.jpg" alt="Felinas Club" width="92" height="92">
+      <nav aria-label="Rodapé">
+        <a id="fWa" href="#" target="_blank" rel="noopener">WhatsApp<span>Fale com a equipe</span></a>
+        <a id="fIg" href="#" target="_blank" rel="noopener">Instagram<span id="fIgTxt">@felinasclub</span></a>
+        <a href="#anunciar">Anunciar<span>Cadastro de profissional</span></a>
+        <a href="#regras">Regras<span>e denúncias</span></a>
+      </nav>
     </div>
-    <small>Felinas Club é uma vitrine de anúncios de massagem profissional. Não intermediamos pagamentos. É proibido anunciar ou solicitar serviços sexuais. © <span id="ano"></span></small>
+    <p class="legal">O Felinas Club é uma vitrine de anúncios de massagem profissional e não intermedia pagamentos. É proibido anunciar ou pedir serviços sexuais. © <span id="ano"></span> Felinas Club</p>
   </div>
 </footer>
 
 <div class="modal" id="modal" hidden>
   <form class="modal-box" id="mForm" novalidate>
     <button type="button" class="m-x" id="mX" aria-label="Fechar">×</button>
-    <span class="eyebrow">Antes de continuar</span>
-    <h3 id="mTit">Seus dados para o agendamento</h3>
-    <p class="m-sub">Assim a equipe Felinas Club acompanha seu atendimento e te ajuda se algo der errado.</p>
-    <label for="mNome">Seu nome</label><input class="inp" id="mNome" maxlength="50" autocomplete="name" placeholder="Como podemos te chamar">
-    <label for="mWa">Seu WhatsApp</label><input class="inp" id="mWa" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(31) 99999-9999">
-    <label class="check"><input type="checkbox" id="mLgpd"> Autorizo o Felinas Club a guardar meu nome e WhatsApp para acompanhar este atendimento (LGPD). Posso pedir a exclusão quando quiser.</label>
-    <div class="err" id="mErr"></div>
-    <button type="submit" class="mini-wa" style="border:0;width:100%;padding:14px;cursor:pointer;font-size:15px">Continuar no WhatsApp</button>
+    <h3 id="mTit">Agendar</h3>
+    <p class="m-sub">Seu nome e WhatsApp ficam com a equipe Felinas Club, para acompanharmos o atendimento.</p>
+    <div><label class="fl" for="mNome">Seu nome</label><input class="inp" id="mNome" maxlength="50" autocomplete="name"></div>
+    <div><label class="fl" for="mWa">Seu WhatsApp</label><input class="inp" id="mWa" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(31) 99999-9999"></div>
+    <label class="check"><input type="checkbox" id="mLgpd"> Autorizo o Felinas Club a guardar meu nome e WhatsApp para acompanhar este atendimento. Posso pedir a exclusão quando quiser.</label>
+    <div class="err" id="mErr" role="alert"></div>
+    <button type="submit" class="btn-chrome"><span class="wa-glyph" aria-hidden="true"></span>Continuar no WhatsApp</button>
   </form>
 </div>
 
 <div class="fab" id="fab">
-  <a class="a1" href="#anuncios"><svg viewBox="0 0 24 24" fill="#04140a"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>Encontrar</a>
-  <a class="a2" href="#anunciar">Anunciar</a>
+  <a class="btn-chrome" href="#anuncios">Encontrar massagem</a>
+  <a class="btn-line" href="#anunciar">Anunciar</a>
 </div>
 
 <script>
@@ -391,16 +434,7 @@ const CONFIG = {
   regioes: ["Centro","Zona Norte","Zona Sul","Zona Leste","Zona Oeste"], // ← bairros/cidades que você atende
 };
 
-const TECNICAS = ["Relaxante","Modeladora","Drenagem linfática","Shiatsu","Pedras quentes","Desportiva","Reflexologia","Ventosaterapia"];
-
-/* Planos — valores de EXEMPLO, troque pelos seus */
-const PLANOS = [
-  {nome:"Básico", valor:"Grátis", per:"", itens:["Perfil com técnicas e valores","Botão de WhatsApp","Aparece na busca"]},
-  {nome:"Destaque", valor:"R$ 49", per:"/mês", hot:true, itens:["Tudo do Básico","Aparece no topo da lista","Borda prateada no card","Selo de destaque"]},
-  {nome:"Premium", valor:"R$ 89", per:"/mês", itens:["Tudo do Destaque","Divulgação no Instagram","Prioridade na verificação","Topo em todas as regiões"]},
-];
-
-/* Anúncios — os de EXEMPLO aparecem marcados. Para publicar um anúncio real:
+/* Anúncios: os de EXEMPLO aparecem marcados. Para publicar um perfil real,
    copie um bloco, preencha, coloque exemplo:false e o WhatsApp da profissional. */
 const ANUNCIOS = [
   {nome:"Ana Luiza", regiao:"Centro", local:["estudio"], tecnicas:["Relaxante","Pedras quentes","Reflexologia"], p30:"R$ 80", p60:"R$ 140", cert:true, destaque:true, whatsapp:"", exemplo:true,
@@ -415,23 +449,63 @@ const ANUNCIOS = [
    desc:"Pacotes de 10 sessões de modeladora com desconto."},
 ];
 
+const TECNICAS = [
+  {nome:"Relaxante",          desc:"Alivia o estresse e ajuda a dormir melhor", p:1},
+  {nome:"Modeladora",         desc:"Manobras firmes para contorno corporal",     p:3},
+  {nome:"Drenagem linfática", desc:"Reduz inchaço e retenção de líquido",        p:1},
+  {nome:"Shiatsu",            desc:"Pressão com os dedos em pontos do corpo",    p:2},
+  {nome:"Pedras quentes",     desc:"O calor solta a musculatura sem forçar",     p:2},
+  {nome:"Desportiva",         desc:"Recuperação muscular e dores de treino",     p:3},
+  {nome:"Reflexologia",       desc:"Pressão nos pés que relaxa o corpo todo",    p:2},
+  {nome:"Ventosaterapia",     desc:"Sucção que libera tensões profundas",        p:2},
+];
+const NOMES_TEC = TECNICAS.map(t => t.nome);
+const PRESSAO = ["", "Leve", "Média", "Forte"];
+
+/* Planos: valores de EXEMPLO, troque pelos seus */
+const PLANOS = [
+  {nome:"Básico",   valor:"Grátis", per:"",     itens:["Perfil com técnicas e preços","Botão de agendar pelo WhatsApp","Aparece na busca"]},
+  {nome:"Destaque", valor:"R$ 49",  per:"/mês", hot:true, itens:["Tudo do Básico","Aparece antes dos outros perfis","Moldura cromada no perfil"]},
+  {nome:"Premium",  valor:"R$ 89",  per:"/mês", itens:["Tudo do Destaque","Divulgação no Instagram","Verificação em até 24 horas"]},
+];
+
 /* Palavras bloqueadas no cadastro */
 const BLOQUEADAS = ["final feliz","tantr","tântr","nuru","sensual","erot","erót","lingam","yoni","body to body","b2b","completa","acompanhante","programa","sexo","prazer","nud","pelad","lingerie","fetiche","oral","hot","safad","massagem 18"];
 
 /* ====================================================================== */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const waLink = (num, msg) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
-const WA_ICON = '<svg viewBox="0 0 32 32"><path fill="#04140a" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/></svg>';
+const WA_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.9 15.7c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/></svg>';
+const GLYPH = `<span class="wa-glyph" aria-hidden="true">${WA_SVG}</span>`;
+$$('.wa-glyph:empty').forEach(g => g.innerHTML = WA_SVG);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const barras = p => `<i>${[1,2,3].map(n => `<u class="${n <= p ? 'on' : ''}"></u>`).join('')}</i>`;
 
-/* ticker */
-$('#ticker').innerHTML = [...TECNICAS, ...TECNICAS].map(t => `<span>${t}</span>`).join('');
+/* busca do topo */
+$('#hTec').innerHTML = `<option value="">Todas</option>` + NOMES_TEC.map(t => `<option>${t}</option>`).join('');
+$('#hReg').innerHTML = `<option value="">Todas</option>` + CONFIG.regioes.map(r => `<option>${r}</option>`).join('');
+$('#finder').addEventListener('submit', e => {
+  e.preventDefault();
+  $('#fCid').value = $('#hReg').value;
+  setTec($('#hTec').value);
+  $('#anuncios').scrollIntoView();
+});
+
+/* lista de técnicas */
+$('#tecList').innerHTML = TECNICAS.map(t => `<button class="tec" data-t="${t.nome}" type="button">
+  <b>${t.nome}</b><small>${t.desc}</small>
+  <span class="press">${barras(t.p)}${PRESSAO[t.p]}</span></button>`).join('');
+$('#tecList').addEventListener('click', e => { const b = e.target.closest('.tec'); if (!b) return; setTec(b.dataset.t); $('#anuncios').scrollIntoView(); });
 
 /* filtros */
 let fTec = "";
-$('#fTec').innerHTML = `<button class="chip on" data-t="">Todas</button>` + TECNICAS.map(t => `<button class="chip" data-t="${t}">${t}</button>`).join('');
+$('#fTec').innerHTML = `<button class="chip on" data-t="" type="button">Todas</button>` + NOMES_TEC.map(t => `<button class="chip" data-t="${t}" type="button">${t}</button>`).join('');
 $('#fCid').innerHTML = `<option value="">Todas as regiões</option>` + CONFIG.regioes.map(r => `<option>${r}</option>`).join('');
-function setTec(t){ fTec = t; $$('#fTec .chip').forEach(c => c.classList.toggle('on', c.dataset.t === t)); render(); }
+function setTec(t){
+  fTec = t;
+  $$('#fTec .chip').forEach(c => { const on = c.dataset.t === t; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); if (on) c.scrollIntoView({block:'nearest', inline:'nearest'}); });
+  render();
+}
 $('#fTec').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setTec(b.dataset.t); });
 $('#fCid').onchange = render; $('#fLocal').onchange = render;
 
@@ -440,79 +514,86 @@ function render(){
   const list = ANUNCIOS
     .filter(a => (!fTec || a.tecnicas.includes(fTec)) && (!cid || a.regiao === cid) && (!loc || a.local.includes(loc)))
     .sort((a,b) => b.destaque - a.destaque);
-  if (!list.length){ $('#cards').innerHTML = `<div class="empty">Nenhum anúncio com esse filtro ainda.<br><a href="${waLink(CONFIG.whatsappCentral,'Olá! Vim pelo site Felinas Club e procuro massagem '+(fTec||'')+(cid?' em '+cid:'')+'. Podem indicar alguém?')}" class="go-wa" data-tipo="indicacao" data-reg="${esc(cid)}" target="_blank" rel="noopener" style="text-decoration:underline">Peça uma indicação pelo WhatsApp</a></div>`; return; }
+  $('#count').textContent = list.length === 1 ? '1 perfil encontrado' : `${list.length} perfis encontrados`;
+  if (!list.length){
+    const msg = 'Olá! Vim pelo site Felinas Club e procuro massagem ' + (fTec ? fTec.toLowerCase() : '') + (cid ? ' em ' + cid : '') + '. Podem indicar alguém?';
+    $('#cards').innerHTML = `<div class="empty"><strong>Ainda não há perfis com esse filtro.</strong>Tente outra região ou <a class="link go-wa" data-tipo="indicacao" data-reg="${esc(cid)}" href="${waLink(CONFIG.whatsappCentral, msg)}" target="_blank" rel="noopener">peça uma indicação pelo WhatsApp</a>.</div>`;
+    return;
+  }
   $('#cards').innerHTML = list.map(a => {
     const num = a.whatsapp || CONFIG.whatsappCentral;
-    const msg = `Olá, ${a.nome}! Vi seu anúncio no site Felinas Club e quero agendar uma massagem${fTec ? ' ' + fTec.toLowerCase() : ''}. Quais horários você tem?`;
-    const locTxt = a.local.map(l => l === 'estudio' ? 'Estúdio' : 'Domicílio').join(' · ');
-    return `<article class="card ${a.destaque ? 'destaque' : ''} reveal">
-      ${a.exemplo ? '<span class="flag">EXEMPLO</span>' : (a.destaque ? '<span class="flag gold">DESTAQUE</span>' : '')}
-      <div class="card-top"><div class="ava">${esc(a.nome[0])}</div>
-        <div><h3>${esc(a.nome)}</h3><div class="loc">${esc(a.regiao)} · ${locTxt}</div>${a.cert ? '<div class="ver">✔ Certificado verificado</div>' : ''}</div></div>
-      <div class="tags">${a.tecnicas.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-      <p style="font-size:13.5px;color:#c9c9d2;margin-bottom:12px">${esc(a.desc)}</p>
-      <div class="prices"><div class="price">30 min<b>${esc(a.p30)}</b></div><div class="price">60 min<b>${esc(a.p60)}</b></div></div>
-      <div class="card-actions">
-        <a class="mini-wa go-wa" href="${waLink(num,msg)}" target="_blank" rel="noopener" data-tipo="agendamento" data-prof="${esc(a.nome)}" data-reg="${esc(a.regiao)}">${WA_ICON}Agendar</a>
-        <a class="rep go-wa" data-tipo="denuncia" data-prof="${esc(a.nome)}" data-reg="${esc(a.regiao)}" href="${waLink(CONFIG.whatsappCentral,'Quero DENUNCIAR o anúncio de '+a.nome+' ('+a.regiao+') no site Felinas Club. Motivo: ')}" target="_blank" rel="noopener">Denunciar</a>
+    const msg = `Olá, ${a.nome}! Vi seu perfil no Felinas Club e quero agendar uma massagem${fTec ? ' ' + fTec.toLowerCase() : ''}. Quais horários você tem?`;
+    const locTxt = a.local.map(l => l === 'estudio' ? 'no estúdio' : 'a domicílio').join(' e ');
+    const den = waLink(CONFIG.whatsappCentral, `Quero denunciar o perfil de ${a.nome} (${a.regiao}) no Felinas Club. Motivo: `);
+    return `<article class="pro ${a.destaque ? 'destaque' : ''}">
+      ${a.exemplo ? '<span class="flag">Exemplo</span>' : (a.destaque ? '<span class="flag top">Destaque</span>' : '')}
+      <div class="pro-head"><span class="mono" aria-hidden="true">${esc(a.nome[0])}</span>
+        <div><h3>${esc(a.nome)}</h3><p class="pro-meta">${esc(a.regiao)}, atende ${locTxt}</p></div></div>
+      <p class="pro-tec">${a.tecnicas.map(esc).join(', ')}</p>
+      <p class="pro-desc">${esc(a.desc)}</p>
+      <dl class="pro-preco"><div><dt>30 minutos</dt><dd>${esc(a.p30)}</dd></div><div><dt>60 minutos</dt><dd>${esc(a.p60)}</dd></div></dl>
+      ${a.cert ? '<p class="pro-ver"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Certificado de massoterapia verificado</p>' : ''}
+      <div class="pro-acts">
+        <a class="btn-chrome go-wa" href="${waLink(num, msg)}" target="_blank" rel="noopener" data-tipo="agendamento" data-prof="${esc(a.nome)}" data-reg="${esc(a.regiao)}">${GLYPH}Agendar</a>
+        <a class="rep go-wa" href="${den}" target="_blank" rel="noopener" data-tipo="denuncia" data-prof="${esc(a.nome)}" data-reg="${esc(a.regiao)}">Denunciar</a>
       </div></article>`;
   }).join('');
-  observe();
 }
 
 /* quiz */
 const ans = [];
 const RES = {
-  relax:{t:"Relaxante", d:"Movimentos suaves e ritmados que reduzem o estresse e melhoram o sono."},
-  relaxForte:{t:"Shiatsu", d:"Pressão com os dedos em pontos do corpo — relaxa e solta tensões mais profundas."},
-  dor:{t:"Desportiva", d:"Trabalha músculos sobrecarregados, ótima para dor, tensão e recuperação."},
+  relax:{t:"Relaxante", d:"Movimentos suaves e ritmados que acalmam a mente e melhoram o sono."},
+  relaxForte:{t:"Shiatsu", d:"Pressão com os dedos em pontos do corpo, que relaxa e solta tensões mais profundas."},
+  dor:{t:"Desportiva", d:"Trabalha os músculos sobrecarregados. Boa para dor, tensão e recuperação depois do treino."},
   dorLeve:{t:"Pedras quentes", d:"O calor das pedras solta a musculatura sem precisar de pressão forte."},
-  corpo:{t:"Modeladora", d:"Manobras firmes e rápidas, indicada para quem busca contorno corporal."},
+  corpo:{t:"Modeladora", d:"Manobras firmes e rápidas, para quem busca contorno corporal."},
   inchaco:{t:"Drenagem linfática", d:"Movimentos leves que ajudam a reduzir inchaço e retenção de líquido."},
 };
-function quizStep(i){ $$('.q-step').forEach(s => s.classList.toggle('on', +s.dataset.q === i)); $('#qBar').style.width = (i/3*100)+'%'; }
+function quizStep(i){ $$('.q-step').forEach(s => s.classList.toggle('on', +s.dataset.q === i)); }
 $('#quizBox').addEventListener('click', e => {
   const b = e.target.closest('.q-opts button'); if (!b) return;
   const step = +b.closest('.q-step').dataset.q; ans[step] = b.dataset.v;
-  if (step < 2) return quizStep(step+1);
+  if (step < 2) return quizStep(step + 1);
   let k = ans[0];
   if (k === 'relax' && ans[1] === 'forte') k = 'relaxForte';
   if (k === 'dor' && ans[1] === 'leve' && ans[2] === 'nao') k = 'dorLeve';
   if (k === 'relax' && ans[2] === 'sim' && ans[1] !== 'leve') k = 'dor';
   const r = RES[k];
-  $('#qTit').textContent = r.t; $('#qTxt').textContent = r.d; $('#qSub').textContent = 'Mostrar quem faz ' + r.t.toLowerCase();
+  $('#qTit').textContent = r.t; $('#qTxt').textContent = r.d; $('#qSub').textContent = 'Ver quem faz ' + r.t.toLowerCase();
   $('#qBtn').onclick = () => setTec(r.t);
   quizStep(3);
 });
 $('#qAgain').onclick = () => { ans.length = 0; quizStep(0); };
 
 /* planos */
-$('#plans').innerHTML = PLANOS.map(p => `<div class="plan ${p.hot?'hot':''}"><h3 class="silver">${p.nome}</h3>
-  <div class="val">${p.valor}<small>${p.per}</small></div><ul>${p.itens.map(i=>`<li>${i}</li>`).join('')}</ul>
-  <a class="btn-ghost" href="#anunciar" data-plano="${p.nome}">Quero o ${p.nome}</a></div>`).join('');
+$('#plans').innerHTML = PLANOS.map(p => `<div class="plan ${p.hot ? 'hot' : ''}">
+  <div class="plan-top"><h3>${p.nome}</h3>${p.hot ? '<span class="tag">Mais escolhido</span>' : ''}</div>
+  <div class="val">${p.valor}<small>${p.per}</small></div>
+  <ul>${p.itens.map(i => `<li>${i}</li>`).join('')}</ul>
+  <a class="${p.hot ? 'btn-chrome' : 'btn-line'}" href="#anunciar" data-plano="${p.nome}">Começar no ${p.nome}</a></div>`).join('');
 $('#aPlano').innerHTML = PLANOS.map(p => `<option>${p.nome} (${p.valor}${p.per})</option>`).join('');
 $('#plans').addEventListener('click', e => { const a = e.target.closest('[data-plano]'); if (a) $('#aPlano').selectedIndex = PLANOS.findIndex(p => p.nome === a.dataset.plano); });
 
-/* formulário de cadastro */
-$('#aTec').innerHTML = TECNICAS.map(t => `<button type="button" class="chip" data-t="${t}">${t}</button>`).join('');
-$('#aTec').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) b.classList.toggle('on'); });
+/* cadastro de profissional */
+$('#aTec').innerHTML = NOMES_TEC.map(t => `<button type="button" class="chip" data-t="${t}" aria-pressed="false">${t}</button>`).join('');
+$('#aTec').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b){ b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); } });
 $('#formAd').addEventListener('submit', e => {
   e.preventDefault();
   const nome = $('#aNome').value.trim(), cid = $('#aCid').value.trim(), desc = $('#aDesc').value.trim();
   const tecs = $$('#aTec .chip.on').map(c => c.dataset.t);
   const erros = [];
   if (nome.length < 3) erros.push('Preencha seu nome profissional.');
-  if (!tecs.length) erros.push('Escolha ao menos uma técnica.');
-  if (!cid) erros.push('Informe a cidade ou bairro.');
-  if (!$('#c18').checked) erros.push('É preciso ter 18 anos ou mais.');
-  if (!$('#cRegra').checked) erros.push('É preciso aceitar as regras do site.');
+  if (!tecs.length) erros.push('Escolha pelo menos uma técnica.');
+  if (!cid) erros.push('Informe a cidade ou o bairro.');
+  if (!$('#c18').checked) erros.push('Confirme que tem 18 anos ou mais.');
+  if (!$('#cRegra').checked) erros.push('Confirme que o anúncio é só de massagem profissional.');
   const txt = (nome + ' ' + desc).toLowerCase();
-  const hit = BLOQUEADAS.find(w => new RegExp('(^|[^a-zà-ú])' + w, 'i').test(txt));
-  if (hit) erros.push('Seu texto contém termos não permitidos. O Felinas Club anuncia apenas massagem profissional.');
-  if (/(https?:|www\.|@|\d{4,})/i.test(desc)) erros.push('Não coloque links, @ ou telefone na descrição — o contato é pelo botão de WhatsApp.');
+  if (BLOQUEADAS.find(w => new RegExp('(^|[^a-zà-ú])' + w, 'i').test(txt))) erros.push('O texto tem termos que o site não aceita. Descreva apenas a massagem profissional.');
+  if (/(https?:|www\.|@|\d{4,})/i.test(desc)) erros.push('Tire links, @ e telefone da descrição. O contato é pelo botão de agendar.');
   if (erros.length){ $('#aErr').innerHTML = erros.join('<br>'); $('#aErr').style.display = 'block'; return; }
   $('#aErr').style.display = 'none';
-  const msg = `Olá! Quero anunciar no site Felinas Club.\n\n• Nome: ${nome}\n• Técnicas: ${tecs.join(', ')}\n• Região: ${cid}\n• Atendimento: ${$('#aLocal').value}\n• Plano: ${$('#aPlano').value}\n• Certificado: ${$('#cCert').checked ? 'Sim (envio a foto)' : 'Não'}\n• Descrição: ${desc || '-'}\n\nTenho 18+ e aceito as regras (somente massagem profissional). Vou enviar meu documento para verificação.`;
+  const msg = `Olá! Quero anunciar no Felinas Club.\n\n• Nome: ${nome}\n• Técnicas: ${tecs.join(', ')}\n• Região: ${cid}\n• Atendimento: ${$('#aLocal').value}\n• Plano: ${$('#aPlano').value}\n• Certificado: ${$('#cCert').checked ? 'Sim, envio a foto' : 'Não'}\n• Sobre mim: ${desc || '-'}\n\nTenho 18 anos ou mais e meu anúncio é só de massagem profissional. Vou enviar meu documento para verificação.`;
   registrar({tipo:'cadastro', cliente_nome:nome, cliente_whats:'', profissional:nome, tecnica:tecs.join(', '), regiao:cid, mensagem:msg});
   window.open(waLink(CONFIG.whatsappCentral, msg), '_blank', 'noopener');
 });
@@ -569,40 +650,15 @@ $('#mForm').addEventListener('submit', e => {
 $('#fWa').href = waLink(CONFIG.whatsappCentral, 'Olá! Vim pelo site Felinas Club.');
 $('#fIg').href = 'https://instagram.com/' + CONFIG.instagram; $('#fIgTxt').textContent = '@' + CONFIG.instagram;
 $('#ano').textContent = new Date().getFullYear();
-$('#status').textContent = `${ANUNCIOS.length} perfis de massagem no ar`;
 
-/* barra fixa */
+/* barra fixa: aparece depois do topo e some no formulário */
 const fab = $('#fab');
-const heroObs = new IntersectionObserver(([en]) => fab.classList.toggle('show', !en.isIntersecting), {threshold:.1});
-heroObs.observe($('#top'));
-const formObs = new IntersectionObserver(([en]) => { if (en.isIntersecting) fab.classList.remove('show'); }, {threshold:.2});
-formObs.observe($('#formAd'));
+let passouTopo = false, noForm = false;
+const atualizaFab = () => fab.classList.toggle('show', passouTopo && !noForm);
+new IntersectionObserver(([en]) => { passouTopo = !en.isIntersecting; atualizaFab(); }, {threshold:.05}).observe($('#top'));
+new IntersectionObserver(([en]) => { noForm = en.isIntersecting; atualizaFab(); }, {threshold:.1}).observe($('#formAd'));
 
-/* revelar ao rolar */
-let io;
-function observe(){
-  if (!('IntersectionObserver' in window)) return $$('.reveal').forEach(el => el.classList.add('in'));
-  io = io || new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.12});
-  $$('.reveal:not(.in)').forEach(el => io.observe(el));
-}
-$$('section h2, .quiz, .form, details').forEach(el => el.classList.add('reveal'));
 render();
-
-/* brilhos prateados */
-(function(){
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const c = $('#sparks'), x = c.getContext('2d'); let W, H, P = [];
-  const size = () => { W = c.width = c.offsetWidth * devicePixelRatio; H = c.height = c.offsetHeight * devicePixelRatio; };
-  size(); addEventListener('resize', size);
-  for (let i = 0; i < 32; i++) P.push({x:Math.random(), y:Math.random(), r:Math.random()*1.6+.4, v:Math.random()*.0007+.0002, a:Math.random()});
-  (function loop(){
-    x.clearRect(0,0,W,H);
-    P.forEach(p => { p.y -= p.v; if (p.y < 0) { p.y = 1; p.x = Math.random(); }
-      p.a += .02; const o = .35 + Math.sin(p.a)*.3;
-      x.beginPath(); x.arc(p.x*W, p.y*H, p.r*devicePixelRatio, 0, 7); x.fillStyle = `rgba(235,235,245,${o})`; x.fill(); });
-    requestAnimationFrame(loop);
-  })();
-})();
 </script>
 </body>
 </html>
