@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Felinas Club · Painel de contatos</title>
+<meta name="theme-color" content="#050506">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050506;--bg2:#0b0b0e;--card:#101014;--line:rgba(255,255,255,.09);--txt:#f1f1f4;--mut:#9a9aa6;--wa:#25d366;
+  --silver:linear-gradient(100deg,#8d8d95 0%,#fff 28%,#b9bac2 50%,#f4f4f7 70%,#7c7d86 100%);--f:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:var(--f);font-size:14px;line-height:1.45;padding-bottom:40px}
+input,select,textarea,button{font-family:var(--f);font-size:14px;color:inherit}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+.silver{background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:10;background:rgba(5,5,6,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+header img{width:38px;height:38px;border-radius:50%}
+header h1{font-family:'Cinzel',serif;font-size:17px;flex:1}
+.btn{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px;cursor:pointer}
+.btn.pri{background:#f1f1f4;color:#0a0a0c;border-color:#fff}
+.demo{background:rgba(255,200,80,.1);border:1px solid rgba(255,200,80,.35);color:#ffd98a;padding:10px 12px;border-radius:12px;font-size:12.5px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font-family:'Cinzel',serif;font-size:26px}
+.stat span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+@media(min-width:700px){.bar{grid-template-columns:2fr 1fr 1fr 1fr auto}}
+.inp,.sel{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);outline:none}
+.bar .inp{grid-column:1/-1}
+@media(min-width:700px){.bar .inp{grid-column:auto}}
+.sel{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--mut);margin:18px 0 8px}
+.rank{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.rank div{flex:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12.5px}
+.rank b{font-size:16px;margin-left:6px}
+.list{display:grid;gap:10px}
+@media(min-width:800px){.list{grid-template-columns:1fr 1fr}}
+.lead{background:linear-gradient(180deg,#121217,#0c0c10);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px}
+.lead.novo{border-color:rgba(255,255,255,.3)}
+.l-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.l-top h3{font-size:15.5px;font-weight:800}
+.l-top small{color:var(--mut);font-size:12px;white-space:nowrap}
+.tipo{font-size:10.5px;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:6px;text-transform:uppercase}
+.t-agendamento{background:rgba(37,211,102,.15);color:#7ee2a5}.t-indicacao{background:rgba(120,170,255,.15);color:#a9c7ff}
+.t-cadastro{background:rgba(255,255,255,.12);color:#ddd}.t-denuncia{background:rgba(255,80,80,.15);color:#ffb3b3}
+.info{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.info span{background:rgba(255,255,255,.05);border:1px solid var(--line);padding:3px 8px;border-radius:99px}
+.l-act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wa{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border-radius:12px;background:var(--wa);color:#04140a;font-weight:800;text-decoration:none;font-size:13px}
+.wa.off{background:#222;color:#777;pointer-events:none}
+textarea.inp{min-height:44px;resize:vertical;font-size:13px}
+.del{background:none;border:0;color:#77777f;font-size:11.5px;text-decoration:underline;cursor:pointer;justify-self:end}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;border:1px dashed var(--line);border-radius:16px}
+.login{max-width:360px;margin:12vh auto 0;padding:24px 18px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;display:grid;gap:10px;text-align:center}
+.login img{width:110px;border-radius:50%;margin:0 auto 6px}
+.err{color:#ffb3b3;font-size:13px;min-height:18px}
+.more{display:block;margin:14px auto 0}
+</style>
+</head>
+<body>
+
+<div id="vLogin" hidden>
+  <form class="login" id="fLogin">
+    <img src="assets/logo.jpg" alt="Felinas Club">
+    <h1 style="font-family:Cinzel,serif;font-size:20px" class="silver">PAINEL DE CONTATOS</h1>
+    <input class="inp" id="lEmail" type="email" placeholder="E-mail" autocomplete="username">
+    <input class="inp" id="lSenha" type="password" placeholder="Senha" autocomplete="current-password">
+    <div class="err" id="lErr"></div>
+    <button class="btn pri" type="submit">Entrar</button>
+  </form>
+</div>
+
+<div id="vApp" hidden>
+  <header><div class="wrap">
+    <img src="assets/logo.jpg" alt="">
+    <h1 class="silver">Contatos</h1>
+    <button class="btn" id="bCsv">⬇ Planilha</button>
+    <button class="btn" id="bSair">Sair</button>
+  </div></header>
+  <main class="wrap">
+    <div class="demo" id="demo" hidden>⚠ <b>Modo demonstração:</b> o Supabase ainda não está configurado, então aqui só aparecem os contatos feitos <b>neste navegador</b>. Siga o LEIA-ME.md para ligar o banco.</div>
+    <div class="stats">
+      <div class="stat"><span>Hoje</span><b id="sHoje">0</b></div>
+      <div class="stat"><span>Últimos 7 dias</span><b id="s7">0</b></div>
+      <div class="stat"><span>Novos (sem retorno)</span><b id="sNovo">0</b></div>
+      <div class="stat"><span>Atendidos</span><b id="sAt">0</b></div>
+    </div>
+
+    <h2>Contatos por profissional</h2>
+    <div class="rank" id="rank"></div>
+
+    <h2>Lista</h2>
+    <div class="bar">
+      <input class="inp" id="fBusca" placeholder="Buscar nome, WhatsApp, profissional…">
+      <select class="sel" id="fTipo"><option value="">Todos os tipos</option><option value="agendamento">Agendamento</option><option value="indicacao">Indicação</option><option value="cadastro">Cadastro de profissional</option><option value="denuncia">Denúncia</option></select>
+      <select class="sel" id="fStatus"><option value="">Todos os status</option></select>
+      <select class="sel" id="fPer"><option value="0">Todo o período</option><option value="1">Hoje</option><option value="7">7 dias</option><option value="30">30 dias</option></select>
+      <button class="btn" id="bAtt">↻ Atualizar</button>
+    </div>
+    <div class="list" id="list"></div>
+    <button class="btn more" id="bMais" hidden>Carregar mais</button>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ======= CONFIGURE AQUI (mesmos valores do index.html) ======= */
+const SUPABASE_URL = "";   // ← ex.: https://xxxx.supabase.co
+const SUPABASE_KEY = "";   // ← chave "anon public" / publishable
+/* ============================================================= */
+
+const STATUS = {novo:'🆕 Novo', contatado:'💬 Contatado', agendado:'📅 Agendado', atendido:'✅ Atendido', perdido:'✖ Não fechou', resolvido:'✔ Resolvido'};
+const TIPOS = {agendamento:'Agendamento', indicacao:'Indicação', cadastro:'Cadastro', denuncia:'Denúncia'};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEMO = !(SUPABASE_URL && SUPABASE_KEY);
+const sb = DEMO ? null : supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let LEADS = [], LIMITE = 300;
+
+$('#fStatus').innerHTML += Object.entries(STATUS).map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
+
+/* ---- dados ---- */
+const demoLer = () => { try { return JSON.parse(localStorage.getItem('felinas_leads_demo') || '[]'); } catch(e){ return []; } };
+const demoSalvar = a => { try { localStorage.setItem('felinas_leads_demo', JSON.stringify(a)); } catch(e){} };
+
+async function carregar(){
+  if (DEMO){ LEADS = demoLer(); return desenhar(); }
+  const { data, error } = await sb.from('leads').select('*').order('created_at', {ascending:false}).limit(LIMITE);
+  if (error){ $('#list').innerHTML = `<div class="empty">Erro ao carregar: ${esc(error.message)}<br><small>Confira se seu e-mail está na tabela <b>admins</b>.</small></div>`; return; }
+  LEADS = data; $('#bMais').hidden = data.length < LIMITE; desenhar();
+}
+async function atualizar(id, campos){
+  const l = LEADS.find(x => x.id == id); Object.assign(l, campos);
+  if (DEMO){ demoSalvar(LEADS); return desenhar(); }
+  const { error } = await sb.from('leads').update(campos).eq('id', id);
+  if (error) alert('Não salvou: ' + error.message); desenhar();
+}
+async function excluir(id){
+  if (!confirm('Excluir este contato definitivamente? (use quando o cliente pedir, LGPD)')) return;
+  LEADS = LEADS.filter(x => x.id != id);
+  if (DEMO){ demoSalvar(LEADS); return desenhar(); }
+  const { error } = await sb.from('leads').delete().eq('id', id);
+  if (error) alert('Não excluiu: ' + error.message); desenhar();
+}
+
+/* ---- tela ---- */
+const fmtTel = d => !d ? '' : d.length === 11 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}` : d;
+const fmtData = s => new Date(s).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+function filtrados(){
+  const q = $('#fBusca').value.trim().toLowerCase(), t = $('#fTipo').value, st = $('#fStatus').value, dias = +$('#fPer').value;
+  const ini = new Date(); ini.setHours(0,0,0,0); if (dias > 1) ini.setDate(ini.getDate() - (dias - 1));
+  return LEADS.filter(l => (!t || l.tipo === t) && (!st || l.status === st) && (!dias || new Date(l.created_at) >= ini) &&
+    (!q || [l.cliente_nome, l.cliente_whats, l.profissional, l.tecnica, l.regiao, l.obs].join(' ').toLowerCase().includes(q)));
+}
+function desenhar(){
+  const hoje = new Date(); hoje.setHours(0,0,0,0); const d7 = new Date(hoje); d7.setDate(d7.getDate() - 6);
+  const clientes = LEADS.filter(l => l.tipo === 'agendamento' || l.tipo === 'indicacao');
+  $('#sHoje').textContent = clientes.filter(l => new Date(l.created_at) >= hoje).length;
+  $('#s7').textContent = clientes.filter(l => new Date(l.created_at) >= d7).length;
+  $('#sNovo').textContent = clientes.filter(l => l.status === 'novo').length;
+  $('#sAt').textContent = clientes.filter(l => l.status === 'atendido').length;
+
+  const cont = {}; LEADS.filter(l => l.tipo === 'agendamento').forEach(l => cont[l.profissional] = (cont[l.profissional] || 0) + 1);
+  const r = Object.entries(cont).sort((a,b) => b[1] - a[1]);
+  $('#rank').innerHTML = r.length ? r.map(([n,c]) => `<div>${esc(n)}<b>${c}</b></div>`).join('') : '<div style="color:var(--mut)">Nenhum agendamento ainda</div>';
+
+  const lista = filtrados();
+  $('#list').innerHTML = lista.length ? lista.map(l => {
+    const tel = (l.cliente_whats || '').replace(/\D/g,'');
+    const msg = l.tipo === 'agendamento' ? `Olá, ${l.cliente_nome}! Aqui é do Felinas Club. Vimos que você chamou ${l.profissional} pelo site — conseguiu agendar sua massagem?` : `Olá, ${l.cliente_nome}! Aqui é do Felinas Club, sobre seu contato pelo site.`;
+    return `<div class="lead ${l.status === 'novo' ? 'novo' : ''}">
+      <div class="l-top"><div><span class="tipo t-${l.tipo}">${TIPOS[l.tipo] || l.tipo}</span>
+        <h3 style="margin-top:6px">${esc(l.cliente_nome) || '<span style="color:var(--mut)">Anônimo</span>'}</h3>
+        ${tel ? `<div style="font-size:13px;color:#c9c9d2">${fmtTel(tel)}</div>` : ''}</div>
+        <small>${fmtData(l.created_at)}</small></div>
+      <div class="info">${l.profissional ? `<span>👤 ${esc(l.profissional)}</span>` : ''}${l.tecnica ? `<span>${esc(l.tecnica)}</span>` : ''}${l.regiao ? `<span>📍 ${esc(l.regiao)}</span>` : ''}<span>via ${esc(l.origem || 'direto')}</span></div>
+      <div class="l-act">
+        <a class="wa ${tel ? '' : 'off'}" href="${tel ? `https://wa.me/55${tel}?text=${encodeURIComponent(msg)}` : '#'}" target="_blank" rel="noopener">💬 Chamar cliente</a>
+        <select class="sel" data-st="${l.id}">${Object.entries(STATUS).map(([k,v]) => `<option value="${k}" ${l.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+      </div>
+      <textarea class="inp" data-obs="${l.id}" maxlength="500" placeholder="Anotações (ex.: agendou sábado 15h, pagou R$ 140)">${esc(l.obs)}</textarea>
+      <button class="del" data-del="${l.id}">excluir contato</button>
+    </div>`;
+  }).join('') : '<div class="empty">Nenhum contato com esses filtros.</div>';
+}
+
+/* ---- eventos ---- */
+['#fBusca','#fTipo','#fStatus','#fPer'].forEach(s => $(s).addEventListener('input', desenhar));
+$('#bAtt').onclick = carregar;
+$('#bMais').onclick = () => { LIMITE += 300; carregar(); };
+$('#list').addEventListener('change', e => {
+  if (e.target.dataset.st) atualizar(e.target.dataset.st, {status: e.target.value});
+  if (e.target.dataset.obs) atualizar(e.target.dataset.obs, {obs: e.target.value});
+});
+$('#list').addEventListener('click', e => { if (e.target.dataset.del) excluir(e.target.dataset.del); });
+$('#bCsv').onclick = () => {
+  const cols = ['created_at','tipo','status','cliente_nome','cliente_whats','profissional','tecnica','regiao','origem','obs'];
+  const linhas = [cols.join(';'), ...filtrados().map(l => cols.map(c => `"${String(c === 'created_at' ? new Date(l[c]).toLocaleString('pt-BR') : l[c] ?? '').replace(/"/g,'""')}"`).join(';'))];
+  const blob = new Blob(['﻿' + linhas.join('\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `contatos-felinas-${new Date().toISOString().slice(0,10)}.csv`; a.click();
+};
+
+/* ---- login ---- */
+async function iniciar(){
+  if (DEMO){ $('#demo').hidden = false; $('#bSair').hidden = true; $('#vApp').hidden = false; return carregar(); }
+  const { data:{ session } } = await sb.auth.getSession();
+  $('#vLogin').hidden = !!session; $('#vApp').hidden = !session;
+  if (session){ carregar();
+    sb.channel('leads').on('postgres_changes', {event:'INSERT', schema:'public', table:'leads'}, p => { LEADS.unshift(p.new); desenhar(); }).subscribe(); }
+}
+$('#fLogin').addEventListener('submit', async e => {
+  e.preventDefault(); $('#lErr').textContent = '';
+  const { error } = await sb.auth.signInWithPassword({email: $('#lEmail').value.trim(), password: $('#lSenha').value});
+  if (error) return $('#lErr').textContent = 'E-mail ou senha incorretos.';
+  iniciar();
+});
+$('#bSair').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+iniciar();
+</script>
+</body>
+</html>
